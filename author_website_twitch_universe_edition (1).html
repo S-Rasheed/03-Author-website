@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcus Vance — The Twitch Universe &amp; Selected Works</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Editorial Typography: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            /* Harmonized Editorial Palette — Archival Linen & Warm Amber Gold */
+            parchment: '#F7F4EE',
+            parchmentLight: '#FCFAFA',
+            parchmentWarm: '#EFECE4',
+            ultramarine: '#10255A',
+            ultramarineDeep: '#0A1A42',
+            sapphire: '#1D4ED8',
+            sapphireSoft: '#2B5CE6',
+            amberGold: '#D99B26',
+            amberGoldDeep: '#B8821B',
+            plum: '#4C267A',
+            plumDeep: '#2B1B54',
+            antiqueGold: '#C59B38',
+            inkNavy: '#122044',
+            inkSlate: '#47506B',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            micro: '0.18em',
+            wordmark: '0.28em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F4EE;
+      color: #122044;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Tactile cotton-rag paper texture */
+    .paper-surface {
+      background-color: #F7F4EE;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(252, 250, 250, 0.85) 0%, rgba(239, 236, 228, 0.4) 100%),
+        radial-gradient(rgba(18, 32, 68, 0.03) 1px, transparent 0);
+      background-size: 100% 100%, 24px 24px;
+    }
+
+    /* Deep Ultramarine & Sapphire Hero Backdrop with Harmonized Amber Gold */
+    .universe-hero-bg {
+      background-color: #10255A;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(29, 78, 216, 0.32) 0%, transparent 55%),
+        radial-gradient(circle at 82% 78%, rgba(217, 155, 38, 0.14) 0%, transparent 50%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Realistic Hardcover Book Jackets with Linen Grain & Spine Crease */
+    .hardcover {
+      position: relative;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow:
+        -7px 12px 24px rgba(10, 26, 66, 0.38),
+        -2px 4px 8px rgba(18, 32, 68, 0.22),
+        inset 1px 0 1px rgba(255, 255, 255, 0.3);
+    }
+
+    .hardcover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 14px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(10, 26, 66, 0.28) 38%,
+        rgba(255, 255, 255, 0.15) 54%,
+        rgba(10, 26, 66, 0.06) 100%
+      );
+      pointer-events: none;
+      border-top-left-radius: inherit;
+      border-bottom-left-radius: inherit;
+    }
+
+    .hardcover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    .book-selector:hover .hardcover,
+    .book-selector.active-volume .hardcover {
+      transform: translateY(-8px);
+      box-shadow:
+        -10px 20px 36px rgba(10, 26, 66, 0.52),
+        0 0 0 2px #D99B26,
+        inset 1px 0 1px rgba(255, 255, 255, 0.38);
+    }
+
+    .standalone-card:hover .hardcover {
+      transform: translateY(-6px);
+      box-shadow:
+        -10px 18px 30px rgba(18, 32, 68, 0.26),
+        -3px 6px 10px rgba(76, 38, 122, 0.16),
+        inset 1px 0 1px rgba(255, 255, 255, 0.35);
+    }
+
+    .hairline-gold {
+      border-color: rgba(197, 155, 56, 0.3);
+    }
+
+    .quote-fade {
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="paper-surface selection:bg-amberGold selection:text-ultramarineDeep">
+
+  <!-- ==================== TOP EDITORIAL NAVIGATION (GENEROUS VERTICAL SPACING & DIVIDER) ==================== -->
+  <header class="bg-ultramarineDeep/95 backdrop-blur-md text-parchmentLight border-b border-amberGold/30 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 py-5">
+      <div class="flex flex-col items-center">
+        
+        <!-- Author Title with Generous Vertical Breathing Room -->
+        <a href="#top" class="font-serif text-2xl sm:text-3xl font-semibold tracking-wordmark text-parchmentLight uppercase py-1 hover:text-amberGold transition-colors">
+          Marcus Vance
+        </a>
+
+        <!-- Clean Editorial Divider Line -->
+        <div class="w-24 h-[1px] bg-amberGold/50 my-3.5"></div>
+
+        <!-- Navigation Links with Ample Breathing Room -->
+        <nav aria-label="Primary Navigation" class="flex flex-wrap justify-center items-center gap-x-8 sm:gap-x-10 gap-y-2 text-[11px] sm:text-[12px] font-medium uppercase tracking-micro text-parchmentLight/85">
+          <a href="#twitch-hero" class="text-amberGold font-semibold hover:text-parchmentLight transition-colors pb-0.5">The Twitch Universe</a>
+          <a href="#standalone-works" class="hover:text-amberGold transition-colors pb-0.5">Standalone Books</a>
+          <a href="#about" class="hover:text-amberGold transition-colors pb-0.5">About</a>
+          <a href="#broadcasts" class="hover:text-amberGold transition-colors pb-0.5">YouTube &amp; Socials</a>
+          <a href="#events" class="hover:text-amberGold transition-colors pb-0.5">Tour ’26</a>
+          <a href="#newsletter" class="hover:text-amberGold transition-colors pb-0.5">Dispatches</a>
+        </nav>
+
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO: THE TWITCH UNIVERSE (STAR OF THE SHOW) ==================== -->
+    <section id="twitch-hero" class="universe-hero-bg text-parchmentLight pt-14 sm:pt-20 pb-20 sm:pb-28 px-6 sm:px-10 border-b-4 border-amberGold relative overflow-hidden">
+      <div class="max-w-6xl mx-auto">
+        
+        <!-- Top Hero Header & Universe Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-parchmentLight/15">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2.5 bg-sapphire/30 border border-amberGold/60 px-3.5 py-1 rounded-[2px] mb-5">
+              <span class="w-2 h-2 rounded-full bg-amberGold"></span>
+              <span class="text-[10px] uppercase tracking-micro font-semibold text-amberGold">
+                A Three-Part Literary Saga &bull; Books I&ndash;III
+              </span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-[64px] leading-[1.05] text-parchmentLight font-normal tracking-tight">
+              Three books. One fracture in the city.
+              <span class="block italic text-amberGold font-medium mt-1">Enter The Twitch Universe.</span>
+            </h1>
+
+            <p class="mt-5 text-sm sm:text-base leading-relaxed text-parchmentLight/85 max-w-xl font-normal">
+              Set along an aging Eastern Seaboard power grid where electromagnetic tremors store human memory, Marcus Vance’s acclaimed three-book thriller trilogy follows the archivists, preachers, and fugitives fighting over what a city is allowed to remember.
+            </p>
+          </div>
+
+          <!-- Universe View Switcher -->
+          <div class="flex flex-wrap gap-2 shrink-0" role="tablist" aria-label="Twitch Universe Views">
+            <button onclick="switchUniverseView('trilogy')" id="u-tab-trilogy" class="bg-amberGold text-ultramarineDeep font-semibold text-[10px] uppercase tracking-micro px-4 py-2.5 rounded-[2px] transition-all">
+              01. The Trilogy
+            </button>
+            <button onclick="switchUniverseView('lore')" id="u-tab-lore" class="bg-ultramarineDeep/80 text-parchmentLight border border-parchmentLight/25 hover:border-amberGold font-medium text-[10px] uppercase tracking-micro px-4 py-2.5 rounded-[2px] transition-all">
+              02. The World &amp; Lore
+            </button>
+            <button onclick="switchUniverseView('order')" id="u-tab-order" class="bg-ultramarineDeep/80 text-parchmentLight border border-parchmentLight/25 hover:border-amberGold font-medium text-[10px] uppercase tracking-micro px-4 py-2.5 rounded-[2px] transition-all">
+              03. Reading Order
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW 1: INTERACTIVE 3-BOOK TRILOGY SHOWCASE -->
+        <div id="u-panel-trilogy" class="pt-10 sm:pt-14">
+          <div class="flex items-center justify-between text-[10px] uppercase tracking-micro text-parchmentLight/70 mb-6">
+            <span>Select any volume below to inspect synopsis &amp; excerpt</span>
+            <span class="hidden sm:inline text-amberGold">Complete Trilogy Arc &bull; 2024&ndash;2026</span>
+          </div>
+
+          <!-- Three Tactile Hardcover Volumes -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-9">
+            
+            <!-- Book I: The First Tremor -->
+            <button onclick="selectTwitchVolume('twitch1')" id="vol-card-twitch1" class="book-selector active-volume text-left bg-ultramarineDeep/75 hover:bg-ultramarineDeep border border-amberGold/70 rounded-[3px] p-6 transition-all focus:outline-none">
+              <div class="flex items-center justify-between text-[10px] uppercase tracking-micro text-amberGold font-semibold mb-5">
+                <span>Book I &bull; Available Now</span>
+                <span>2024</span>
+              </div>
+              <div class="hardcover aspect-[2/3] w-44 mx-auto bg-gradient-to-br from-sapphire via-ultramarine to-ultramarineDeep rounded-[2px] p-5 flex flex-col justify-between border border-amberGold/45">
+                <div class="pl-2">
+                  <span class="block text-[7.5px] uppercase tracking-micro text-amberGold font-semibold">The Twitch Universe</span>
+                  <div class="w-6 h-[1.5px] bg-amberGold mt-1.5"></div>
+                </div>
+                <div class="pl-2 my-auto">
+                  <span class="block text-[9px] uppercase tracking-widest text-parchmentLight/80 font-medium mb-1">Volume I</span>
+                  <h2 class="font-serif text-2xl sm:text-[26px] leading-[1.08] font-bold text-amberGold">
+                    The First<br><span class="italic font-normal text-parchmentLight">Tremor</span>
+                  </h2>
+                </div>
+                <div class="pl-2">
+                  <span class="text-[8px] uppercase tracking-micro text-parchmentLight/85">Marcus Vance</span>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center justify-between border-t border-parchmentLight/15 pt-4">
+                <div>
+                  <h3 class="font-serif text-xl text-parchmentLight font-medium">The First Tremor</h3>
+                  <p class="text-[11px] text-parchmentLight/70">Hardcover &bull; 416 Pages</p>
+                </div>
+                <span class="text-[10px] uppercase tracking-micro text-amberGold font-semibold">Selected &bull;</span>
+              </div>
+            </button>
+
+            <!-- Book II: High Voltage -->
+            <button onclick="selectTwitchVolume('twitch2')" id="vol-card-twitch2" class="book-selector text-left bg-ultramarineDeep/65 hover:bg-ultramarineDeep border border-parchmentLight/20 rounded-[3px] p-6 transition-all focus:outline-none">
+              <div class="flex items-center justify-between text-[10px] uppercase tracking-micro text-parchmentLight/80 font-semibold mb-5">
+                <span>Book II &bull; National Bestseller</span>
+                <span>2025</span>
+              </div>
+              <div class="hardcover aspect-[2/3] w-44 mx-auto bg-gradient-to-br from-amberGold via-amberGoldDeep to-ultramarine rounded-[2px] p-5 flex flex-col justify-between border border-parchmentLight/35">
+                <div class="pl-2">
+                  <span class="block text-[7.5px] uppercase tracking-micro text-ultramarineDeep font-bold">The Twitch Universe</span>
+                  <div class="w-6 h-[1.5px] bg-ultramarineDeep mt-1.5"></div>
+                </div>
+                <div class="pl-2 my-auto">
+                  <span class="block text-[9px] uppercase tracking-widest text-ultramarineDeep/90 font-bold mb-1">Volume II</span>
+                  <h2 class="font-serif text-2xl sm:text-[26px] leading-[1.08] font-bold text-ultramarineDeep">
+                    High<br><span class="italic font-semibold text-parchmentLight">Voltage</span>
+                  </h2>
+                </div>
+                <div class="pl-2">
+                  <span class="text-[8px] uppercase tracking-micro text-parchmentLight font-semibold">Marcus Vance</span>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center justify-between border-t border-parchmentLight/15 pt-4">
+                <div>
+                  <h3 class="font-serif text-xl text-parchmentLight font-medium">High Voltage</h3>
+                  <p class="text-[11px] text-parchmentLight/70">Hardcover &bull; 448 Pages</p>
+                </div>
+                <span class="text-[10px] uppercase tracking-micro text-parchmentLight/75">Inspect &rarr;</span>
+              </div>
+            </button>
+
+            <!-- Book III: Still Waters -->
+            <button onclick="selectTwitchVolume('twitch3')" id="vol-card-twitch3" class="book-selector text-left bg-ultramarineDeep/65 hover:bg-ultramarineDeep border border-parchmentLight/20 rounded-[3px] p-6 transition-all focus:outline-none">
+              <div class="flex items-center justify-between text-[10px] uppercase tracking-micro text-amberGold font-semibold mb-5">
+                <span>Book III &bull; Trilogy Finale</span>
+                <span>Fall 2026</span>
+              </div>
+              <div class="hardcover aspect-[2/3] w-44 mx-auto bg-gradient-to-b from-plumDeep via-ultramarine to-amberGoldDeep rounded-[2px] p-5 flex flex-col justify-between border border-amberGold/45">
+                <div class="pl-2">
+                  <span class="block text-[7.5px] uppercase tracking-micro text-amberGold font-semibold">The Twitch Universe</span>
+                  <div class="w-6 h-[1.5px] bg-amberGold mt-1.5"></div>
+                </div>
+                <div class="pl-2 my-auto">
+                  <span class="block text-[9px] uppercase tracking-widest text-amberGold font-semibold mb-1">Volume III</span>
+                  <h2 class="font-serif text-2xl sm:text-[26px] leading-[1.08] font-bold text-parchmentLight">
+                    Still<br><span class="italic font-normal text-amberGold">Waters</span>
+                  </h2>
+                </div>
+                <div class="pl-2">
+                  <span class="text-[8px] uppercase tracking-micro text-ultramarineDeep font-bold">Marcus Vance</span>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center justify-between border-t border-parchmentLight/15 pt-4">
+                <div>
+                  <h3 class="font-serif text-xl text-parchmentLight font-medium">Still Waters</h3>
+                  <p class="text-[11px] text-parchmentLight/70">Pre-Order Open &bull; 464 Pages</p>
+                </div>
+                <span class="text-[10px] uppercase tracking-micro text-parchmentLight/75">Inspect &rarr;</span>
+              </div>
+            </button>
+
+          </div>
+
+          <!-- LIVE SELECTED VOLUME DRAWER / PREVIEW CARD -->
+          <div id="volume-drawer" class="mt-9 bg-ultramarineDeep/90 border border-amberGold/50 rounded-[3px] p-6 sm:p-8 shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+              <div class="lg:col-span-7">
+                <div class="flex flex-wrap items-center gap-3 mb-2">
+                  <span id="drawer-badge" class="bg-amberGold text-ultramarineDeep font-bold text-[9.5px] uppercase tracking-micro px-2.5 py-0.5 rounded-[2px]">
+                    Book I &bull; Available Now
+                  </span>
+                  <span id="drawer-imprint" class="text-[10px] uppercase tracking-micro text-parchmentLight/75">
+                    Farrar, Straus &amp; Giroux &bull; ISBN 978-0-374-61204-7
+                  </span>
+                </div>
+                <h3 id="drawer-title" class="font-serif text-2xl sm:text-3xl text-parchmentLight font-normal">
+                  The First Tremor <span class="italic text-amberGold">(The Twitch Universe, Vol. I)</span>
+                </h3>
+                <p id="drawer-synopsis" class="mt-3 text-xs sm:text-sm leading-relaxed text-parchmentLight/85">
+                  When a November substation collapse plunges three coastal wards into darkness, former radio archivist Darius Cole discovers that the copper lines are replaying voices from twenty years earlier—including his late brother’s final broadcast.
+                </p>
+                <div class="mt-5 flex flex-wrap items-center gap-4">
+                  <button id="drawer-excerpt-btn" onclick="openExcerptModal('twitch1')" class="bg-amberGold hover:bg-amberGoldDeep text-ultramarineDeep font-semibold text-[10px] uppercase tracking-micro px-5 py-3 rounded-[2px] transition-colors">
+                    Read Chapter 1 Excerpt &rarr;
+                  </button>
+                  <button id="drawer-order-btn" onclick="openBookModal('twitch1')" class="border border-parchmentLight/40 hover:border-amberGold text-parchmentLight hover:text-amberGold text-[10px] uppercase tracking-micro font-medium px-5 py-3 rounded-[2px] transition-colors">
+                    All Formats &amp; Audio
+                  </button>
+                </div>
+              </div>
+
+              <!-- Direct Bookseller Quick-Links -->
+              <div class="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-parchmentLight/15 pt-5 lg:pt-0 lg:pl-8">
+                <p class="text-[10px] uppercase tracking-micro text-amberGold font-semibold mb-3">
+                  Acquire This Volume
+                </p>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <button onclick="showToast('Opening Bookshop.org listing...')" class="bg-ultramarine hover:bg-sapphire/40 border border-parchmentLight/20 hover:border-amberGold px-3.5 py-2.5 rounded-[2px] text-left flex items-center justify-between transition-colors">
+                    <span>Bookshop.org</span><span class="text-amberGold">&nearr;</span>
+                  </button>
+                  <button onclick="showToast('Opening Barnes & Noble listing...')" class="bg-ultramarine hover:bg-sapphire/40 border border-parchmentLight/20 hover:border-amberGold px-3.5 py-2.5 rounded-[2px] text-left flex items-center justify-between transition-colors">
+                    <span>Barnes &amp; Noble</span><span class="text-amberGold">&nearr;</span>
+                  </button>
+                  <button onclick="showToast('Opening Amazon Books listing...')" class="bg-ultramarine hover:bg-sapphire/40 border border-parchmentLight/20 hover:border-amberGold px-3.5 py-2.5 rounded-[2px] text-left flex items-center justify-between transition-colors">
+                    <span>Amazon</span><span class="text-amberGold">&nearr;</span>
+                  </button>
+                  <button onclick="showToast('Searching local independent bookstores...')" class="bg-ultramarine hover:bg-sapphire/40 border border-parchmentLight/20 hover:border-amberGold px-3.5 py-2.5 rounded-[2px] text-left flex items-center justify-between transition-colors">
+                    <span>IndieBound</span><span class="text-amberGold">&nearr;</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: THE WORLD & LORE -->
+        <div id="u-panel-lore" class="hidden pt-10 sm:pt-14">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-ultramarineDeep/85 border border-amberGold/40 p-6 sm:p-7 rounded-[3px]">
+              <span class="text-[10px] uppercase tracking-micro text-amberGold font-semibold">01 &bull; The Phenomenon</span>
+              <h3 class="font-serif text-2xl text-parchmentLight mt-2">Residual Grid Echoes</h3>
+              <p class="mt-3 text-xs sm:text-sm leading-relaxed text-parchmentLight/80">
+                High-voltage substations built atop older telegraph corridors begin trapping emotional and acoustic imprints during brownouts—a phenomenon residents call “the Twitch.”
+              </p>
+            </div>
+            <div class="bg-ultramarineDeep/85 border border-parchmentLight/25 p-6 sm:p-7 rounded-[3px]">
+              <span class="text-[10px] uppercase tracking-micro text-amberGold font-semibold">02 &bull; The Conflict</span>
+              <h3 class="font-serif text-2xl text-parchmentLight mt-2">Archivists vs. GridCorp</h3>
+              <p class="mt-3 text-xs sm:text-sm leading-relaxed text-parchmentLight/80">
+                While municipal contractors move to scrub and privatize the recorded frequencies, neighborhood sound-keepers risk everything to preserve an unedited record of the city.
+              </p>
+            </div>
+            <div class="bg-ultramarineDeep/85 border border-amberGold/40 p-6 sm:p-7 rounded-[3px]">
+              <span class="text-[10px] uppercase tracking-micro text-amberGold font-semibold">03 &bull; Companion Essays</span>
+              <h3 class="font-serif text-2xl text-parchmentLight mt-2">YouTube Lore Dossiers</h3>
+              <p class="mt-3 text-xs sm:text-sm leading-relaxed text-parchmentLight/80">
+                Every Thursday on <span class="text-amberGold">@MarcusVanceWrites</span>, Marcus unpacks the real-world urban history, music, and architecture behind each volume.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: READING ORDER -->
+        <div id="u-panel-order" class="hidden pt-10 sm:pt-14">
+          <div class="bg-ultramarineDeep/90 border border-amberGold/45 p-7 sm:p-9 rounded-[3px] max-w-3xl">
+            <p class="text-[10px] uppercase tracking-micro text-amberGold font-semibold mb-2">Chronological &amp; Publication Guide</p>
+            <h3 class="font-serif text-2xl sm:text-3xl text-parchmentLight">How to Read The Twitch Universe</h3>
+            <ol class="mt-6 space-y-4 text-sm text-parchmentLight/85">
+              <li class="flex items-start gap-4">
+                <span class="bg-amberGold text-ultramarineDeep font-bold text-xs px-2.5 py-0.5 rounded-[2px] shrink-0 mt-0.5">BOOK I</span>
+                <div><strong class="text-parchmentLight">The First Tremor (2024)</strong> — Begin here. Establishes the November blackout, Darius Cole’s archive, and the rules of the grid.</div>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="bg-sapphire text-parchmentLight font-bold text-xs px-2.5 py-0.5 rounded-[2px] shrink-0 mt-0.5">BOOK II</span>
+                <div><strong class="text-parchmentLight">High Voltage (2025)</strong> — Follows the coastal resistance from Charleston to Baltimore as the frequency spreads.</div>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="bg-amberGold text-ultramarineDeep font-bold text-xs px-2.5 py-0.5 rounded-[2px] shrink-0 mt-0.5">BOOK III</span>
+                <div><strong class="text-parchmentLight">Still Waters (Fall 2026)</strong> — The concluding volume bringing every character and timeline together.</div>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== THE AUTHOR'S VOICE & STANDALONE WORKS ==================== -->
+    <section id="standalone-works" class="relative py-20 sm:py-28 px-6 sm:px-10 border-b hairline-gold">
+      <!-- Subtle Gold Print Margin Rules -->
+      <div aria-hidden="true" class="pointer-events-none absolute inset-y-10 inset-x-0 max-w-6xl mx-auto px-6 sm:px-10">
+        <div class="w-full h-full border-x border-antiqueGold/25"></div>
+      </div>
+
+      <div class="relative max-w-5xl mx-auto">
+        <!-- Editorial Author Statement -->
+        <div class="max-w-3xl mx-auto text-center mb-16 sm:mb-20">
+          <div class="inline-flex items-center gap-3 mb-4">
+            <span class="w-6 h-[1px] bg-antiqueGold/70"></span>
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-micro text-plum font-semibold">
+              Essayist &bull; Memoirist &bull; Novelist
+            </p>
+            <span class="w-6 h-[1px] bg-antiqueGold/70"></span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl md:text-[56px] leading-[1.08] text-inkNavy font-normal">
+            <span class="italic">Heavy, strong, Black, American</span>
+            <span class="block font-semibold text-plum mt-1">and a sinner<span class="text-antiqueGold">.</span></span>
+          </h2>
+          <p class="mt-4 text-xs sm:text-sm text-inkSlate max-w-lg mx-auto leading-relaxed">
+            Alongside the Twitch trilogy, Marcus Vance’s nonfiction and poetry examine faith, fatherhood, and the quiet inheritance of Black manhood.
+          </p>
+        </div>
+
+        <!-- Standalone Works Grid (Royal Purple, Ultramarine & Antique Gold) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Standalone 1: Flagship Memoir -->
+          <article class="standalone-card bg-parchmentLight border hairline-gold rounded-[3px] p-6 flex flex-col justify-between shadow-xs">
+            <div>
+              <div class="flex items-center justify-between text-[9.5px] uppercase tracking-micro text-plum font-semibold mb-4">
+                <span>National Bestseller &bull; Memoir</span>
+                <span>2024</span>
+              </div>
+              <button onclick="openBookModal('grace')" class="w-full text-left focus:outline-none">
+                <div class="hardcover aspect-[2/3] w-44 mx-auto bg-plum rounded-[2px] p-5 flex flex-col justify-between text-parchmentLight">
+                  <div class="pl-2">
+                    <span class="block text-[7.5px] uppercase tracking-micro text-amberGold mb-2">Marcus Vance</span>
+                    <div class="w-6 h-[1px] bg-antiqueGold/70"></div>
+                  </div>
+                  <div class="pl-2 my-auto">
+                    <h3 class="font-serif text-2xl leading-tight font-medium">
+                      The Weight<br><span class="italic font-normal text-amberGold">of</span> Grace
+                    </h3>
+                  </div>
+                  <div class="pl-2">
+                    <span class="text-[8px] uppercase tracking-widest text-parchmentLight/80">A Memoir</span>
+                  </div>
+                </div>
+              </button>
+              <h4 class="font-serif text-2xl text-inkNavy font-medium mt-6">The Weight of Grace</h4>
+              <p class="mt-2 text-xs leading-relaxed text-inkSlate">
+                A memoir of weight, faith, and getting back up—tracing three generations of storefront preachers and carpenters in South Carolina.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t hairline-gold flex items-center justify-between">
+              <button onclick="openExcerptModal('grace')" class="text-[10px] uppercase tracking-micro font-semibold text-plum hover:text-ultramarine transition-colors">
+                Read Excerpt &rarr;
+              </button>
+              <button onclick="openBookModal('grace')" class="text-[10px] uppercase tracking-micro font-semibold text-antiqueGold hover:text-inkNavy transition-colors">
+                Order &nearr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Standalone 2: Collected Essays -->
+          <article class="standalone-card bg-parchmentLight border hairline-gold rounded-[3px] p-6 flex flex-col justify-between shadow-xs">
+            <div>
+              <div class="flex items-center justify-between text-[9.5px] uppercase tracking-micro text-inkSlate font-semibold mb-4">
+                <span>Collected Essays</span>
+                <span>2022</span>
+              </div>
+              <button onclick="openBookModal('salt')" class="w-full text-left focus:outline-none">
+                <div class="hardcover aspect-[2/3] w-44 mx-auto bg-ultramarine rounded-[2px] p-5 flex flex-col justify-between text-parchmentLight">
+                  <div class="pl-2">
+                    <span class="block text-[7.5px] uppercase tracking-micro text-antiqueGold mb-2">Marcus Vance</span>
+                    <div class="w-6 h-[1px] bg-antiqueGold/60"></div>
+                  </div>
+                  <div class="pl-2 my-auto">
+                    <h3 class="font-serif text-2xl leading-tight font-medium">
+                      Salt <span class="italic font-normal text-amberGold">&amp;</span><br>Iron
+                    </h3>
+                  </div>
+                  <div class="pl-2">
+                    <span class="text-[8px] uppercase tracking-widest text-parchmentLight/80">Essays</span>
+                  </div>
+                </div>
+              </button>
+              <h4 class="font-serif text-2xl text-inkNavy font-medium mt-6">Salt &amp; Iron</h4>
+              <p class="mt-2 text-xs leading-relaxed text-inkSlate">
+                Twelve essays on Southern memory, gospel cadence, and the architecture of resilience in American cities.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t hairline-gold flex items-center justify-between">
+              <button onclick="openBookModal('salt')" class="text-[10px] uppercase tracking-micro font-semibold text-ultramarine hover:text-plum transition-colors">
+                Book Details &rarr;
+              </button>
+              <span class="text-[10px] text-inkSlate">Graywolf Press</span>
+            </div>
+          </article>
+
+          <!-- Standalone 3: Meditations & Poetry -->
+          <article class="standalone-card bg-parchmentLight border hairline-gold rounded-[3px] p-6 flex flex-col justify-between shadow-xs">
+            <div>
+              <div class="flex items-center justify-between text-[9.5px] uppercase tracking-micro text-inkSlate font-semibold mb-4">
+                <span>Poems &amp; Meditations</span>
+                <span>2020</span>
+              </div>
+              <button onclick="openBookModal('sunday')" class="w-full text-left focus:outline-none">
+                <div class="hardcover aspect-[2/3] w-44 mx-auto bg-antiqueGold rounded-[2px] p-5 flex flex-col justify-between text-ultramarineDeep">
+                  <div class="pl-2">
+                    <span class="block text-[7.5px] uppercase tracking-micro text-ultramarineDeep/85 mb-2">Marcus Vance</span>
+                    <div class="w-6 h-[1px] bg-ultramarineDeep/40"></div>
+                  </div>
+                  <div class="pl-2 my-auto">
+                    <h3 class="font-serif text-2xl leading-tight font-semibold">
+                      Sunday<br><span class="italic font-normal text-plumDeep">Morning</span><br>Blues
+                    </h3>
+                  </div>
+                  <div class="pl-2">
+                    <span class="text-[8px] uppercase tracking-widest text-ultramarineDeep/85">Verse &amp; Prose</span>
+                  </div>
+                </div>
+              </button>
+              <h4 class="font-serif text-2xl text-inkNavy font-medium mt-6">Sunday Morning Blues</h4>
+              <p class="mt-2 text-xs leading-relaxed text-inkSlate">
+                Lyrics and dawn meditations exploring the threshold between sacred hymns and everyday longing.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t hairline-gold flex items-center justify-between">
+              <button onclick="openBookModal('sunday')" class="text-[10px] uppercase tracking-micro font-semibold text-plum hover:text-ultramarine transition-colors">
+                Book Details &rarr;
+              </button>
+              <span class="text-[10px] text-inkSlate">Copper Canyon</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CRITICAL PRAISE BANNER ==================== -->
+    <section id="press" class="bg-plum text-parchmentLight py-16 sm:py-22 px-6 border-b-2 border-antiqueGold/50">
+      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-8">
+        <div class="max-w-2xl text-center sm:text-left">
+          <blockquote id="quote-text" class="quote-fade font-serif italic text-2xl sm:text-3xl md:text-[34px] leading-snug text-parchmentLight font-normal">
+            “In The Twitch Universe, Vance fuses the propulsive tension of a master thriller with the moral gravity of literary fiction.”
+          </blockquote>
+          <p id="quote-source" class="quote-fade mt-5 text-[10px] sm:text-[11px] uppercase tracking-micro text-amberGold font-semibold">
+            The New York Times Book Review
+          </p>
+
+          <div class="flex items-center justify-center sm:justify-start gap-2.5 mt-7" role="tablist" aria-label="Press quotes">
+            <button onclick="setQuote(0)" id="dot-0" class="w-2.5 h-2.5 rounded-full bg-amberGold transition-all" aria-label="Quote 1"></button>
+            <button onclick="setQuote(1)" id="dot-1" class="w-2.5 h-2.5 rounded-full bg-parchmentLight/35 hover:bg-parchmentLight/70 transition-all" aria-label="Quote 2"></button>
+            <button onclick="setQuote(2)" id="dot-2" class="w-2.5 h-2.5 rounded-full bg-parchmentLight/35 hover:bg-parchmentLight/70 transition-all" aria-label="Quote 3"></button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button onclick="prevQuote()" aria-label="Previous review" class="w-11 h-11 rounded-full border border-amberGold/50 hover:border-amberGold flex items-center justify-center text-parchmentLight hover:text-amberGold transition-colors">
+            &larr;
+          </button>
+          <button onclick="nextQuote()" aria-label="Next review" class="w-11 h-11 rounded-full border border-amberGold/50 hover:border-amberGold flex items-center justify-center text-parchmentLight hover:text-amberGold transition-colors">
+            &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AUTHOR BIOGRAPHY SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-28 px-6 sm:px-10">
+      <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-center">
+        
+        <!-- Left: Moody Royal Indigo & Antique Gold Duotone Portrait -->
+        <div class="md:col-span-5">
+          <figure class="relative bg-ultramarine/10 p-2.5 border border-antiqueGold/50 rounded-[2px] shadow-md">
+            <div class="relative overflow-hidden rounded-[1px] aspect-[4/5] bg-ultramarine">
+              <img 
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                alt="Editorial portrait of Marcus Vance"
+                onerror="this.src='https://placehold.co/600x750/10255A/FCFAFA?text=Marcus+Vance'"
+                class="w-full h-full object-cover sepia-[.15] contrast-[1.06] brightness-95 mix-blend-luminosity opacity-90"
+              />
+              <div class="absolute inset-0 bg-gradient-to-tr from-plumDeep/35 via-transparent to-antiqueGold/20 pointer-events-none"></div>
+            </div>
+            <figcaption class="mt-2 flex items-center justify-between text-[9px] uppercase tracking-micro text-inkSlate px-0.5">
+              <span>Author Portrait &bull; Brooklyn</span>
+              <span class="text-antiqueGold">&bull;</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Right: Grounded Literary Bio -->
+        <div class="md:col-span-7">
+          <p class="text-[10px] uppercase tracking-micro text-plum font-semibold mb-3">
+            About the Author
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl leading-tight text-inkNavy font-normal">
+            <span class="italic text-plum">He writes</span> what men are told not to say.
+          </h2>
+          <div class="mt-5 space-y-4 text-sm sm:text-[15px] leading-relaxed text-inkSlate">
+            <p>
+              Marcus Vance is the creator of <span class="font-medium text-ultramarine">The Twitch Universe</span> trilogy and the author of <span class="italic text-inkNavy">The Weight of Grace</span>. His essays and short fiction have appeared in <span class="italic text-inkNavy">The Atlantic</span>, <span class="italic text-inkNavy">Harper’s Magazine</span>, and <span class="italic text-inkNavy">The Paris Review</span>.
+            </p>
+            <p>
+              A former high school literature teacher and Whiting Award recipient, he builds stories where speculative tension meets lived human vulnerability—splitting his time between Brooklyn and coastal South Carolina.
+            </p>
+          </div>
+          <div class="mt-7 pt-5 border-t hairline-gold flex flex-wrap items-center gap-6 text-[11px] uppercase tracking-micro font-semibold text-inkNavy">
+            <a href="#broadcasts" class="hover:text-plum transition-colors">Watch on YouTube <span class="text-antiqueGold">&rarr;</span></a>
+            <a href="#events" class="hover:text-plum transition-colors">Tour &amp; Speaking <span class="text-antiqueGold">&rarr;</span></a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PROMINENT YOUTUBE & SOCIAL MEDIA BROADCAST HUB ==================== -->
+    <section id="broadcasts" class="bg-parchmentWarm/80 py-20 sm:py-26 px-6 sm:px-10 border-y hairline-gold">
+      <div class="max-w-5xl mx-auto">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-[10px] uppercase tracking-micro text-plum font-semibold mb-2">
+              YouTube Channel &amp; Social Dispatches
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-inkNavy font-normal">
+              Follow the work, <span class="italic text-plum">watch the breakdowns.</span>
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-inkSlate max-w-sm">
+            Weekly video essays, Twitch Universe lore dossiers, and direct updates from the writing desk.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          
+          <!-- LEFT (7 cols): Realistic Featured YouTube Channel Showcase -->
+          <div class="lg:col-span-7 bg-ultramarine text-parchmentLight rounded-[3px] p-6 sm:p-8 border-2 border-antiqueGold/60 shadow-xl flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="inline-flex items-center gap-3">
+                  <span class="w-9 h-6 bg-[#CC181E] rounded-[4px] flex items-center justify-center text-white text-xs font-bold shadow-xs">&#9654;</span>
+                  <div>
+                    <span class="block text-xs font-semibold tracking-wide text-parchmentLight">Marcus Vance on YouTube</span>
+                    <span class="block text-[10px] text-amberGold tracking-wider">@MarcusVanceWrites &bull; 48.2K Subscribers</span>
+                  </div>
+                </div>
+                <span class="text-[9.5px] uppercase tracking-micro bg-plum text-amberGold border border-amberGold/40 px-2.5 py-1 rounded-[2px]">
+                  New Episode Thursdays
+                </span>
+              </div>
+
+              <!-- Embedded-Style Video Essay Preview Card -->
+              <button onclick="openVideoModal()" class="group relative w-full aspect-video rounded-[2px] overflow-hidden border border-amberGold/45 bg-ultramarineDeep text-left focus:outline-none focus:ring-2 focus:ring-amberGold">
+                <img 
+                  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=80" 
+                  alt="Marcus Vance YouTube Episode Preview"
+                  onerror="this.src='https://placehold.co/800x450/10255A/FCFAFA?text=Watch+Video+Essay'"
+                  class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-ultramarineDeep via-ultramarine/45 to-transparent"></div>
+                
+                <!-- Center Play Button -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="w-16 h-16 rounded-full bg-amberGold group-hover:bg-amberGoldDeep text-ultramarineDeep flex items-center justify-center shadow-lg transition-all group-hover:scale-105">
+                    <span class="text-xl ml-1">&#9654;</span>
+                  </div>
+                </div>
+
+                <!-- Bottom Video Caption -->
+                <div class="absolute bottom-4 left-4 right-4">
+                  <span class="text-[9px] uppercase tracking-micro text-amberGold font-semibold">Featured Essay &bull; 14:28</span>
+                  <p class="font-serif text-lg sm:text-xl text-parchmentLight leading-snug mt-0.5">
+                    Inside The Twitch Universe: Why I Wrote a Three-Part Saga
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            <!-- Unmissable YouTube Subscribe CTA -->
+            <div class="mt-6 pt-5 border-t border-parchmentLight/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span class="text-xs text-parchmentLight/80">Subscribe for chapter annotations, craft talks, and trilogy news.</span>
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" onclick="showToast('Opening @MarcusVanceWrites on YouTube...')" class="shrink-0 bg-amberGold hover:bg-amberGoldDeep text-ultramarineDeep font-bold text-[11px] uppercase tracking-micro px-5 py-3 rounded-[2px] transition-colors inline-flex items-center justify-center gap-2 shadow-sm">
+                <span>Subscribe on YouTube</span>
+                <span>&#9654;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- RIGHT (5 cols): Large, Tactile Social Media Cards (No Tiny Icons) -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-3.5">
+            
+            <!-- YouTube Quick Card -->
+            <div class="bg-parchmentLight border hairline-gold hover:border-ultramarine rounded-[3px] p-5 transition-all shadow-xs flex items-center justify-between gap-4 group">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] uppercase tracking-micro font-bold text-[#CC181E]">YouTube</span>
+                  <span class="text-antiqueGold">&bull;</span>
+                  <span class="text-xs font-semibold text-inkNavy">@MarcusVanceWrites</span>
+                </div>
+                <p class="text-xs text-inkSlate mt-1.5 leading-relaxed">
+                  Long-form video essays, Twitch lore breakdowns, and reading vlogs.
+                </p>
+              </div>
+              <button onclick="toggleFollow(this, 'YouTube')" class="shrink-0 border border-ultramarine group-hover:bg-ultramarine group-hover:text-parchmentLight text-ultramarine text-[10px] uppercase tracking-micro font-semibold px-3.5 py-2.5 rounded-[2px] transition-colors">
+                Follow &rarr;
+              </button>
+            </div>
+
+            <!-- Instagram Card -->
+            <div class="bg-parchmentLight border hairline-gold hover:border-plum rounded-[3px] p-5 transition-all shadow-xs flex items-center justify-between gap-4 group">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] uppercase tracking-micro font-bold text-plum">Instagram</span>
+                  <span class="text-antiqueGold">&bull;</span>
+                  <span class="text-xs font-semibold text-inkNavy">@marcusvance.books</span>
+                </div>
+                <p class="text-xs text-inkSlate mt-1.5 leading-relaxed">
+                  Writing desk pages, bookshop tour stops, and cover drafts.
+                </p>
+              </div>
+              <button onclick="toggleFollow(this, 'Instagram')" class="shrink-0 border border-ultramarine group-hover:bg-plum group-hover:border-plum group-hover:text-parchmentLight text-ultramarine text-[10px] uppercase tracking-micro font-semibold px-3.5 py-2.5 rounded-[2px] transition-colors">
+                Follow &rarr;
+              </button>
+            </div>
+
+            <!-- X / Threads Card -->
+            <div class="bg-parchmentLight border hairline-gold hover:border-sapphire rounded-[3px] p-5 transition-all shadow-xs flex items-center justify-between gap-4 group">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] uppercase tracking-micro font-bold text-sapphire">X &amp; Threads</span>
+                  <span class="text-antiqueGold">&bull;</span>
+                  <span class="text-xs font-semibold text-inkNavy">@marcusvance</span>
+                </div>
+                <p class="text-xs text-inkSlate mt-1.5 leading-relaxed">
+                  Daily notes on literature, culture, and live reader Q&amp;As.
+                </p>
+              </div>
+              <button onclick="toggleFollow(this, 'X / Threads')" class="shrink-0 border border-ultramarine group-hover:bg-sapphire group-hover:border-sapphire group-hover:text-parchmentLight text-ultramarine text-[10px] uppercase tracking-micro font-semibold px-3.5 py-2.5 rounded-[2px] transition-colors">
+                Follow &rarr;
+              </button>
+            </div>
+
+            <!-- Substack Card -->
+            <div class="bg-parchmentLight border hairline-gold hover:border-antiqueGold rounded-[3px] p-5 transition-all shadow-xs flex items-center justify-between gap-4 group">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] uppercase tracking-micro font-bold text-antiqueGold">Substack</span>
+                  <span class="text-antiqueGold">&bull;</span>
+                  <span class="text-xs font-semibold text-inkNavy">Dispatches by Marcus</span>
+                </div>
+                <p class="text-xs text-inkSlate mt-1.5 leading-relaxed">
+                  Extended manuscript notes, reading lists, and book club guides.
+                </p>
+              </div>
+              <button onclick="toggleFollow(this, 'Substack')" class="shrink-0 border border-ultramarine group-hover:bg-amberGold group-hover:border-amberGold group-hover:text-ultramarineDeep text-ultramarine text-[10px] uppercase tracking-micro font-semibold px-3.5 py-2.5 rounded-[2px] transition-colors">
+                Follow &rarr;
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UPCOMING READINGS & TOUR DATES ==================== -->
+    <section id="events" class="py-20 sm:py-26 px-6 sm:px-10">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex items-baseline justify-between mb-6">
+          <h2 class="font-serif text-2xl sm:text-3xl text-inkNavy font-normal">
+            <span class="italic text-plum">Come</span> say hello
+          </h2>
+          <span class="text-[10px] uppercase tracking-micro text-antiqueGold font-semibold">2026 Reading Tour</span>
+        </div>
+
+        <div class="border-t hairline-gold divide-y hairline-gold">
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 group">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-10">
+              <span class="font-serif text-lg font-semibold text-plum w-24 shrink-0">Dec 05</span>
+              <span class="text-xs sm:text-sm font-medium text-inkNavy w-40 shrink-0">Brooklyn, NY</span>
+              <span class="text-xs sm:text-sm text-inkSlate">Greenlight Bookstore &bull; The Twitch Universe Launch</span>
+            </div>
+            <button onclick="openRsvpModal('Dec 05 — Brooklyn, NY', 'Greenlight Bookstore')" class="self-start sm:self-auto text-[10px] uppercase tracking-micro font-semibold text-inkNavy group-hover:text-plum transition-colors">
+              RSVP <span class="text-antiqueGold">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 group">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-10">
+              <span class="font-serif text-lg font-semibold text-plum w-24 shrink-0">Jan 18</span>
+              <span class="text-xs sm:text-sm font-medium text-inkNavy w-40 shrink-0">Chicago, IL</span>
+              <span class="text-xs sm:text-sm text-inkSlate">Seminary Co-op Bookstores &bull; Reading &amp; Signing</span>
+            </div>
+            <button onclick="openRsvpModal('Jan 18 — Chicago, IL', 'Seminary Co-op Bookstores')" class="self-start sm:self-auto text-[10px] uppercase tracking-micro font-semibold text-inkNavy group-hover:text-plum transition-colors">
+              RSVP <span class="text-antiqueGold">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 group">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-10">
+              <span class="font-serif text-lg font-semibold text-plum w-24 shrink-0">Feb 09</span>
+              <span class="text-xs sm:text-sm font-medium text-inkNavy w-40 shrink-0">Atlanta, GA</span>
+              <span class="text-xs sm:text-sm text-inkSlate">Auburn Avenue Research Library &bull; Evening Conversation</span>
+            </div>
+            <button onclick="openRsvpModal('Feb 09 — Atlanta, GA', 'Auburn Avenue Research Library')" class="self-start sm:self-auto text-[10px] uppercase tracking-micro font-semibold text-inkNavy group-hover:text-plum transition-colors">
+              RSVP <span class="text-antiqueGold">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MONTHLY LETTERS NEWSLETTER ==================== -->
+    <section id="newsletter" class="bg-parchmentLight py-20 sm:py-24 px-6 border-t hairline-gold">
+      <div class="max-w-lg mx-auto text-center">
+        <h2 class="font-serif text-3xl sm:text-4xl text-inkNavy font-normal">
+          Letters, <span class="italic text-plum">once a month</span>
+        </h2>
+        <p class="mt-3 text-xs sm:text-sm text-inkSlate leading-relaxed">
+          Unpublished notes, Twitch Universe dispatches, and essays on faith and craft. Sent on the first Sunday of each month.
+        </p>
+
+        <form onsubmit="handleSubscribe(event)" class="mt-8 flex items-center border-b border-antiqueGold/60 focus-within:border-plum pb-2 transition-colors">
+          <label for="email-input" class="sr-only">Email address</label>
+          <input 
+            id="email-input"
+            type="email" 
+            required
+            placeholder="Your email address" 
+            class="w-full bg-transparent text-sm text-inkNavy placeholder-inkSlate/60 focus:outline-none pr-4"
+          />
+          <button type="submit" class="shrink-0 text-[10px] uppercase tracking-micro font-semibold text-plum hover:text-ultramarine transition-colors">
+            Subscribe <span class="text-antiqueGold">&rarr;</span>
+          </button>
+        </form>
+        <p id="newsletter-feedback" class="hidden mt-3 text-xs font-serif italic text-plum"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ROYAL SAPPHIRE FOOTER ==================== -->
+  <footer class="bg-ultramarineDeep text-parchmentLight/85 py-10 px-6 text-[10px] uppercase tracking-micro border-t-2 border-amberGold/60">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <span class="font-serif text-base font-semibold tracking-wordmark text-amberGold">Marcus Vance</span>
+      <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 text-parchmentLight">
+        <a href="#twitch-hero" class="text-amberGold hover:underline font-semibold">The Twitch Universe</a>
+        <a href="#broadcasts" class="hover:text-amberGold transition-colors">YouTube (@MarcusVanceWrites)</a>
+        <a href="#broadcasts" class="hover:text-amberGold transition-colors">Instagram</a>
+        <a href="#broadcasts" class="hover:text-amberGold transition-colors">Substack</a>
+      </div>
+      <span class="text-parchmentLight/65">&copy; 2026 Marcus Vance</span>
+    </div>
+  </footer>
+
+  <!-- ==================== VIDEO ESSAY PREVIEW MODAL ==================== -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ultramarineDeep/75 backdrop-blur-xs p-4 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-ultramarine max-w-2xl w-full rounded-[3px] shadow-2xl border-2 border-amberGold/70 p-6 sm:p-8 relative text-parchmentLight">
+      <button onclick="closeModal('video-modal')" aria-label="Close video preview" class="absolute top-4 right-5 text-parchmentLight/75 hover:text-amberGold text-2xl leading-none">
+        &times;
+      </button>
+      <p class="text-[10px] uppercase tracking-micro text-amberGold font-semibold mb-1">YouTube Channel &bull; @MarcusVanceWrites</p>
+      <h3 class="font-serif text-2xl sm:text-3xl text-parchmentLight mb-4">Inside The Twitch Universe: Why I Wrote a Three-Part Saga</h3>
+      <div class="aspect-video w-full bg-ultramarineDeep rounded-[2px] border border-parchmentLight/20 flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-14 h-14 rounded-full bg-amberGold text-ultramarineDeep flex items-center justify-center text-lg font-bold mb-3">
+          &#9654;
+        </div>
+        <p class="font-serif italic text-xl text-parchmentLight max-w-md">
+          “Every trilogy starts with a single voice trapped inside the static...”
+        </p>
+        <p class="text-xs text-parchmentLight/70 mt-2">Ready for your official YouTube video embed ID.</p>
+      </div>
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+        <span class="text-xs text-parchmentLight/75">New essays &amp; Twitch lore episodes every Thursday.</span>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="bg-amberGold hover:bg-amberGoldDeep text-ultramarineDeep font-bold text-[10px] uppercase tracking-micro px-5 py-2.5 rounded-[2px] transition-colors">
+          Open on YouTube &nearr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EXCERPT READER MODAL ==================== -->
+  <div id="excerpt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ultramarineDeep/65 backdrop-blur-xs p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="excerpt-title">
+    <div class="bg-parchmentLight max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-[2px] shadow-2xl border hairline-gold p-7 sm:p-12 relative">
+      <button onclick="closeModal('excerpt-modal')" aria-label="Close excerpt" class="absolute top-5 right-6 text-inkSlate hover:text-plum text-xl leading-none">
+        &times;
+      </button>
+      <p id="excerpt-kicker" class="text-[10px] uppercase tracking-micro text-plum font-semibold mb-2">Excerpt &bull; Chapter One</p>
+      <h3 id="excerpt-title" class="font-serif text-3xl text-inkNavy font-normal mb-6">
+        The First Tremor
+      </h3>
+      <div id="excerpt-body" class="space-y-4 font-serif text-lg sm:text-xl leading-relaxed text-inkNavy/90">
+      </div>
+      <div class="mt-8 pt-6 border-t hairline-gold flex items-center justify-between">
+        <span id="excerpt-footer-meta" class="text-[10px] uppercase tracking-micro text-inkSlate">Farrar, Straus &amp; Giroux</span>
+        <button id="excerpt-order-cta" onclick="closeModal('excerpt-modal'); openBookModal('twitch1')" class="bg-amberGold hover:bg-amberGoldDeep text-ultramarineDeep text-[10px] uppercase tracking-micro font-semibold px-5 py-2.5 rounded-[2px] transition-colors">
+          Acquire Hardcover &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOOK DETAIL / ORDER MODAL ==================== -->
+  <div id="book-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ultramarineDeep/65 backdrop-blur-xs p-4 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-parchmentLight max-w-lg w-full rounded-[2px] shadow-2xl border hairline-gold p-7 sm:p-9 relative">
+      <button onclick="closeModal('book-modal')" aria-label="Close modal" class="absolute top-5 right-6 text-inkSlate hover:text-plum text-xl leading-none">
+        &times;
+      </button>
+      <p id="modal-book-meta" class="text-[10px] uppercase tracking-micro text-plum font-semibold mb-2"></p>
+      <h3 id="modal-book-title" class="font-serif text-3xl text-inkNavy font-normal mb-3"></h3>
+      <p id="modal-book-desc" class="text-sm leading-relaxed text-inkSlate mb-6"></p>
+      
+      <p class="text-[10px] uppercase tracking-micro text-inkNavy font-semibold mb-3">Select a Bookseller</p>
+      <div class="grid grid-cols-2 gap-2.5 text-xs text-inkNavy">
+        <button onclick="showToast('Opening Bookshop.org in a new tab...'); closeModal('book-modal')" class="border hairline-gold hover:border-plum py-2.5 px-3 text-left flex justify-between items-center transition-colors">
+          <span>Bookshop.org</span><span class="text-antiqueGold">&nearr;</span>
+        </button>
+        <button onclick="showToast('Opening Barnes & Noble in a new tab...'); closeModal('book-modal')" class="border hairline-gold hover:border-plum py-2.5 px-3 text-left flex justify-between items-center transition-colors">
+          <span>Barnes &amp; Noble</span><span class="text-antiqueGold">&nearr;</span>
+        </button>
+        <button onclick="showToast('Opening IndieBound local search...'); closeModal('book-modal')" class="border hairline-gold hover:border-plum py-2.5 px-3 text-left flex justify-between items-center transition-colors">
+          <span>Local Indie</span><span class="text-antiqueGold">&nearr;</span>
+        </button>
+        <button onclick="showToast('Opening Libro.fm Audiobook...'); closeModal('book-modal')" class="border hairline-gold hover:border-plum py-2.5 px-3 text-left flex justify-between items-center transition-colors">
+          <span>Libro.fm Audio</span><span class="text-antiqueGold">&nearr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RSVP MODAL ==================== -->
+  <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ultramarineDeep/65 backdrop-blur-xs p-4 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-parchmentLight max-w-md w-full rounded-[2px] shadow-2xl border hairline-gold p-7 sm:p-9 relative">
+      <button onclick="closeModal('rsvp-modal')" aria-label="Close RSVP" class="absolute top-5 right-6 text-inkSlate hover:text-plum text-xl leading-none">
+        &times;
+      </button>
+      <p class="text-[10px] uppercase tracking-micro text-plum font-semibold mb-2">Reading &amp; Conversation</p>
+      <h3 id="rsvp-event-title" class="font-serif text-2xl text-inkNavy font-normal mb-1"></h3>
+      <p id="rsvp-event-venue" class="text-xs text-inkSlate mb-6"></p>
+      
+      <form onsubmit="submitRsvp(event)" class="space-y-4">
+        <div>
+          <label class="block text-[10px] uppercase tracking-micro text-inkSlate mb-1">Full Name</label>
+          <input type="text" required placeholder="James Baldwin" class="w-full bg-transparent border-b border-antiqueGold/60 focus:border-plum py-2 text-sm text-inkNavy focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-micro text-inkSlate mb-1">Email for Seat Confirmation</label>
+          <input type="email" required placeholder="reader@example.com" class="w-full bg-transparent border-b border-antiqueGold/60 focus:border-plum py-2 text-sm text-inkNavy focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full mt-2 bg-plum hover:bg-plumDeep text-parchmentLight text-[11px] uppercase tracking-micro font-semibold py-3 rounded-[2px] transition-colors">
+          Reserve Seat
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SUBTLE TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-ultramarineDeep text-parchmentLight text-xs px-4 py-3 rounded-[2px] shadow-lg border border-amberGold/60">
+  </div>
+
+  <script>
+    // Complete Book Catalog (Twitch Universe Trilogy + Standalone Works)
+    const catalog = {
+      twitch1: {
+        badge: "Book I • Available Now",
+        imprint: "Farrar, Straus & Giroux • ISBN 978-0-374-61204-7",
+        meta: "The Twitch Universe • Volume I • 2024",
+        title: "The First Tremor",
+        subtitle: "(The Twitch Universe, Vol. I)",
+        desc: "When a November substation collapse plunges three coastal wards into darkness, former radio archivist Darius Cole discovers that the copper lines are replaying voices from twenty years earlier—including his late brother’s final broadcast.",
+        excerpt: [
+          "The substation on Fourth Street hummed at sixty cycles per second until the night it didn’t, and in the sudden silence that followed, the copper wires began to speak.",
+          "Darius Cole sat with both hands pressed flat against his mixing console, listening to a voice recorded in 1998 drift cleanly through dead speakers—unplugged, unpowered, and unmistakable.",
+          "“If you’re still keeping the log,” his brother said through the static, “don’t let them tell you the city forgot.”"
+        ]
+      },
+      twitch2: {
+        badge: "Book II • National Bestseller",
+        imprint: "Farrar, Straus & Giroux • ISBN 978-0-374-61208-5",
+        meta: "The Twitch Universe • Volume II • 2025",
+        title: "High Voltage",
+        subtitle: "(The Twitch Universe, Vol. II)",
+        desc: "Pursued from Charleston to Baltimore, the underground sound-keepers of the Copper Choir must decode a second, stronger surge before GridCorp privatizes the entire Eastern corridor.",
+        excerpt: [
+          "By February, every church basement between Savannah and Wilmington had at least one reel-to-reel deck tuned to the low-frequency band.",
+          "You could not buy the signal on a commercial receiver. You had to splice copper wire to a radiator pipe and wait for rain to soften the ground.",
+          "“They think memory is an archive,” Miriam told the room, locking the steel door behind her. “They haven’t realized it’s a circuit.”"
+        ]
+      },
+      twitch3: {
+        badge: "Book III • Trilogy Finale (Fall 2026)",
+        imprint: "Farrar, Straus & Giroux • ISBN 978-0-374-61212-2",
+        meta: "The Twitch Universe • Volume III • Fall 2026",
+        title: "Still Waters",
+        subtitle: "(The Twitch Universe, Vol. III)",
+        desc: "In the sweeping conclusion to The Twitch Universe trilogy, every buried frequency converges on a single night—forcing Darius Cole to choose between preserving the past and setting the living free.",
+        excerpt: [
+          "At low tide, the pilings beneath the old Cooper River bridge carried the faintest vibration, like a cello string plucked three counties away.",
+          "Darius carried the final master tape in a waxed canvas satchel, knowing that once the breakers were thrown at midnight, there would be no second recording.",
+          "Some truths were meant to be kept in vaults; others were meant to flood the street."
+        ]
+      },
+      grace: {
+        meta: "Memoir • 2024 • Farrar, Straus & Giroux",
+        title: "The Weight of Grace",
+        desc: "A candid, deeply moving memoir examining fatherhood, church heritage, and the unspoken emotional ledgers carried by Black men across generations.",
+        excerpt: [
+          "My father kept his Sunday shoes in a cedar box beneath the floorboards of the hall closet, wrapped in torn sheets of the Charleston News and Courier.",
+          "“A man is judged first by what holds him up,” he told me once, not looking up from his rag. He did not mean leather or Goodyear welts. He meant posture.",
+          "It took me thirty years to understand that silence is its own kind of weight—and that setting it down is the beginning of grace."
+        ]
+      },
+      salt: {
+        meta: "Collected Essays • 2022 • Graywolf Press",
+        title: "Salt & Iron",
+        desc: "Twelve essays on American memory, Southern landscapes, music, and the rituals that sustain communities through seasons of upheaval."
+      },
+      sunday: {
+        meta: "Poems & Prose • 2020 • Copper Canyon Press",
+        title: "Sunday Morning Blues",
+        desc: "Lyrics and short meditations written in the quiet hours before dawn, tracing the intersection of sacred music and everyday longing."
+      }
+    };
+
+    // Select a Twitch Volume in the Hero Showcase
+    function selectTwitchVolume(volKey) {
+      const vol = catalog[volKey];
+      if (!vol) return;
+
+      ['twitch1', 'twitch2', 'twitch3'].forEach(key => {
+        const card = document.getElementById(`vol-card-${key}`);
+        if (key === volKey) {
+          card.classList.add('active-volume', 'border-amberGold/70', 'bg-ultramarineDeep/85');
+          card.classList.remove('border-parchmentLight/20', 'bg-ultramarineDeep/65');
+        } else {
+          card.classList.remove('active-volume', 'border-amberGold/70', 'bg-ultramarineDeep/85');
+          card.classList.add('border-parchmentLight/20', 'bg-ultramarineDeep/65');
+        }
+      });
+
+      document.getElementById('drawer-badge').textContent = vol.badge;
+      document.getElementById('drawer-imprint').textContent = vol.imprint;
+      document.getElementById('drawer-title').innerHTML = `${vol.title} <span class="italic text-amberGold">${vol.subtitle}</span>`;
+      document.getElementById('drawer-synopsis').textContent = vol.desc;
+      document.getElementById('drawer-excerpt-btn').setAttribute('onclick', `openExcerptModal('${volKey}')`);
+      document.getElementById('drawer-order-btn').setAttribute('onclick', `openBookModal('${volKey}')`);
+    }
+
+    // Switch Universe Hero Tabs
+    function switchUniverseView(viewName) {
+      ['trilogy', 'lore', 'order'].forEach(name => {
+        const panel = document.getElementById(`u-panel-${name}`);
+        const btn = document.getElementById(`u-tab-${name}`);
+        if (name === viewName) {
+          panel.classList.remove('hidden');
+          btn.className = 'bg-amberGold text-ultramarineDeep font-semibold text-[10px] uppercase tracking-micro px-4 py-2.5 rounded-[2px] transition-all';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'bg-ultramarineDeep/80 text-parchmentLight border border-parchmentLight/25 hover:border-amberGold font-medium text-[10px] uppercase tracking-micro px-4 py-2.5 rounded-[2px] transition-all';
+        }
+      });
+    }
+
+    // Press Quotes Carousel
+    const quotes = [
+      {
+        text: "“In The Twitch Universe, Vance fuses the propulsive tension of a master thriller with the moral gravity of literary fiction.”",
+        source: "The New York Times Book Review"
+      },
+      {
+        text: "“An extraordinary achievement—a speculative trilogy grounded in real history, human grief, and unforgettable music.”",
+        source: "The Atlantic"
+      },
+      {
+        text: "“Every sentence feels weighed on a jeweler’s scale—spare, resonant, and deeply humane.”",
+        source: "The Paris Review"
+      }
+    ];
+
+    let currentQuote = 0;
+
+    function updateQuoteDisplay() {
+      const textEl = document.getElementById('quote-text');
+      const sourceEl = document.getElementById('quote-source');
+      textEl.style.opacity = '0';
+      sourceEl.style.opacity = '0';
+
+      setTimeout(() => {
+        textEl.textContent = quotes[currentQuote].text;
+        sourceEl.textContent = quotes[currentQuote].source;
+        textEl.style.opacity = '1';
+        sourceEl.style.opacity = '1';
+
+        quotes.forEach((_, idx) => {
+          const dot = document.getElementById(`dot-${idx}`);
+          dot.classList.toggle('bg-amberGold', idx === currentQuote);
+          dot.classList.toggle('bg-parchmentLight/35', idx !== currentQuote);
+        });
+      }, 200);
+    }
+
+    function nextQuote() {
+      currentQuote = (currentQuote + 1) % quotes.length;
+      updateQuoteDisplay();
+    }
+
+    function prevQuote() {
+      currentQuote = (currentQuote - 1 + quotes.length) % quotes.length;
+      updateQuoteDisplay();
+    }
+
+    function setQuote(index) {
+      currentQuote = index;
+      updateQuoteDisplay();
+    }
+
+    // Interactive Social Follow Buttons
+    function toggleFollow(btn, platform) {
+      const isFollowing = btn.dataset.following === 'true';
+      if (!isFollowing) {
+        btn.dataset.following = 'true';
+        btn.textContent = 'Following ✓';
+        btn.classList.add('bg-ultramarine', 'text-parchmentLight', 'border-ultramarine');
+        showToast(`Following Marcus Vance on ${platform}`);
+      } else {
+        btn.dataset.following = 'false';
+        btn.textContent = 'Follow →';
+        btn.classList.remove('bg-ultramarine', 'text-parchmentLight', 'border-ultramarine');
+      }
+    }
+
+    // Modals
+    function openBookModal(bookKey) {
+      const book = catalog[bookKey];
+      if (!book) return;
+      document.getElementById('modal-book-meta').textContent = book.meta;
+      document.getElementById('modal-book-title').textContent = book.title;
+      document.getElementById('modal-book-desc').textContent = book.desc;
+      openModal('book-modal');
+    }
+
+    function openExcerptModal(bookKey) {
+      const book = catalog[bookKey] || catalog.twitch1;
+      document.getElementById('excerpt-kicker').textContent = `Excerpt • ${book.meta}`;
+      document.getElementById('excerpt-title').textContent = book.title;
+      const bodyEl = document.getElementById('excerpt-body');
+      const paragraphs = book.excerpt || catalog.twitch1.excerpt;
+      bodyEl.innerHTML = paragraphs.map((p, i) => {
+        if (i === 0) {
+          return `<p><span class="float-left font-serif text-5xl leading-[0.8] pr-3 pt-1 text-plum">${p.charAt(0)}</span>${p.slice(1)}</p>`;
+        }
+        return `<p>${p}</p>`;
+      }).join('');
+      document.getElementById('excerpt-order-cta').setAttribute('onclick', `closeModal('excerpt-modal'); openBookModal('${bookKey}')`);
+      openModal('excerpt-modal');
+    }
+
+    function openVideoModal() {
+      openModal('video-modal');
+    }
+
+    function openRsvpModal(title, venue) {
+      document.getElementById('rsvp-event-title').textContent = title;
+      document.getElementById('rsvp-event-venue').textContent = venue;
+      openModal('rsvp-modal');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    window.addEventListener('click', (e) => {
+      ['excerpt-modal', 'book-modal', 'rsvp-modal', 'video-modal'].forEach(id => {
+        const modal = document.getElementById(id);
+        if (e.target === modal) closeModal(id);
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['excerpt-modal', 'book-modal', 'rsvp-modal', 'video-modal'].forEach(closeModal);
+      }
+    });
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const input = document.getElementById('email-input');
+      const feedback = document.getElementById('newsletter-feedback');
+      feedback.textContent = `Thank you. ${input.value} has been added to the monthly letter.`;
+      feedback.classList.remove('hidden');
+      input.value = '';
+    }
+
+    function submitRsvp(e) {
+      e.preventDefault();
+      closeModal('rsvp-modal');
+      showToast('Your seat has been reserved. Check your inbox for details.');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>

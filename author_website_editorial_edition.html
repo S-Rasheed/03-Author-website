@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marcus Vance — Essayist & Memoirist</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Editorial Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6F3EB',
+            paperLight: '#FDFBF7',
+            sand: '#E4DBC5',
+            navy: '#183173',
+            plum: '#3E1E68',
+            ochre: '#C2A24D',
+            ochreDark: '#A88938',
+            ink: '#1A1918',
+            inkMuted: '#5C5852',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            micro: '0.18em',
+            wordmark: '0.26em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle archival paper grain overlay */
+    body {
+      background-color: #F6F3EB;
+      color: #1A1918;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .paper-texture {
+      background-image: radial-gradient(rgba(26, 25, 24, 0.035) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Realistic Hardcover Book Styling */
+    .book-cover {
+      position: relative;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 
+        -6px 10px 22px rgba(15, 18, 28, 0.24),
+        -2px 3px 6px rgba(15, 18, 28, 0.14),
+        inset 1px 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Book spine groove and lighting */
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 14px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(0, 0, 0, 0.22) 38%,
+        rgba(255, 255, 255, 0.12) 52%,
+        rgba(0, 0, 0, 0.05) 100%
+      );
+      pointer-events: none;
+      border-top-left-radius: inherit;
+      border-bottom-left-radius: inherit;
+    }
+
+    /* Subtle cloth/linen grain on book jackets */
+    .book-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.02) 0px,
+        rgba(255,255,255,0.02) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    .book-card:hover .book-cover {
+      transform: translateY(-7px);
+      box-shadow: 
+        -10px 20px 34px rgba(15, 18, 28, 0.32),
+        -3px 6px 10px rgba(15, 18, 28, 0.18),
+        inset 1px 0 1px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Editorial hairline divider */
+    .hairline {
+      border-color: rgba(26, 25, 24, 0.14);
+    }
+
+    /* Smooth fade transitions for quotes & modals */
+    .quote-fade {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+  </style>
+</head>
+<body class="paper-texture selection:bg-plum selection:text-paperLight">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-paperLight/95 backdrop-blur-sm border-b hairline sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-4">
+      <div class="flex items-center justify-between text-[10px] uppercase tracking-micro text-inkMuted mb-2.5">
+        <div class="hidden sm:flex items-center space-x-4">
+          <a href="#events" class="hover:text-ink transition-colors">Tour ’26</a>
+          <span class="opacity-30">•</span>
+          <a href="#newsletter" class="hover:text-ink transition-colors">Dispatches</a>
+        </div>
+        
+        <a href="#" class="mx-auto font-serif text-lg sm:text-xl font-semibold tracking-wordmark text-ink uppercase">
+          Marcus Vance
+        </a>
+        
+        <div class="hidden sm:flex items-center space-x-4">
+          <a href="#press" class="hover:text-ink transition-colors">Press Kit</a>
+          <span class="opacity-30">•</span>
+          <a href="#about" class="hover:text-ink transition-colors">Contact</a>
+        </div>
+      </div>
+
+      <!-- Centered Navigation -->
+      <nav aria-label="Primary Navigation" class="flex flex-wrap justify-center items-center gap-x-6 sm:gap-x-9 gap-y-2 pt-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-micro text-inkMuted">
+        <a href="#top" class="text-ink border-b border-ink pb-0.5">Home</a>
+        <a href="#books" class="hover:text-ink transition-colors pb-0.5">Books</a>
+        <a href="#featured" class="hover:text-ink transition-colors pb-0.5">The Memoir</a>
+        <a href="#about" class="hover:text-ink transition-colors pb-0.5">About</a>
+        <a href="#press" class="hover:text-ink transition-colors pb-0.5">Press</a>
+        <a href="#events" class="hover:text-ink transition-colors pb-0.5">Events</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== HERO & BOOK SHELF ==================== -->
+  <main id="top">
+    <section class="pt-14 sm:pt-20 pb-0">
+      <div class="max-w-4xl mx-auto px-6 text-center">
+        <p class="text-[10px] sm:text-[11px] uppercase tracking-micro text-inkMuted font-medium mb-5">
+          Essayist &bull; Memoirist &bull; Brooklyn, NY
+        </p>
+        <h1 class="font-serif text-4xl sm:text-6xl md:text-[64px] leading-[1.06] text-ink font-normal tracking-tight">
+          <span class="italic font-normal block sm:inline">Heavy, strong, Black, American</span>
+          <span class="block font-semibold mt-1">and a sinner.</span>
+        </h1>
+      </div>
+
+      <!-- Split-Background Book Shelf -->
+      <div id="books" class="relative mt-14 sm:mt-20">
+        <!-- Upper cream half & Lower deep navy half -->
+        <div class="absolute inset-x-0 top-0 h-44 sm:h-52 bg-transparent pointer-events-none"></div>
+        <div class="absolute inset-x-0 top-44 sm:top-52 bottom-0 bg-navy pointer-events-none"></div>
+
+        <div class="relative max-w-5xl mx-auto px-6 sm:px-10">
+          <!-- 4-Book Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-7">
+            
+            <!-- Book 1: Flagship Memoir -->
+            <article class="book-card group flex flex-col">
+              <div class="flex items-center justify-between text-[9.5px] uppercase tracking-micro text-inkMuted mb-2.5 px-0.5">
+                <span>New Release</span>
+                <span>2024</span>
+              </div>
+              <button onclick="openBookModal('grace')" class="text-left bg-paperLight p-5 sm:p-6 rounded-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ochre">
+                <div class="book-cover aspect-[2/3] w-full bg-plum rounded-[2px] p-5 flex flex-col justify-between text-paperLight">
+                  <div class="pl-2">
+                    <span class="block text-[8px] uppercase tracking-micro text-ochre/90 mb-2">Marcus Vance</span>
+                    <div class="w-6 h-[1px] bg-ochre/50"></div>
+                  </div>
+                  <div class="pl-2">
+                    <h2 class="font-serif text-2xl leading-tight font-medium tracking-wide text-paperLight">
+                      The Weight<br><span class="italic font-normal text-ochre">of</span> Grace
+                    </h2>
+                    <p class="mt-2 text-[8.5px] uppercase tracking-widest text-paperLight/70">A Memoir</p>
+                  </div>
+                </div>
+              </button>
+              <div class="mt-4 text-paperLight">
+                <h3 class="font-serif text-lg font-medium leading-snug group-hover:text-ochre transition-colors">
+                  <a href="#featured">The Weight of Grace</a>
+                </h3>
+                <p class="text-[11px] text-paperLight/70 mt-0.5">Memoir &bull; Farrar, Straus &amp; Giroux</p>
+              </div>
+            </article>
+
+            <!-- Book 2: Essay Collection -->
+            <article class="book-card group flex flex-col">
+              <div class="flex items-center justify-between text-[9.5px] uppercase tracking-micro text-inkMuted mb-2.5 px-0.5">
+                <span>Essays</span>
+                <span>2022</span>
+              </div>
+              <button onclick="openBookModal('salt')" class="text-left bg-paperLight p-5 sm:p-6 rounded-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ochre">
+                <div class="book-cover aspect-[2/3] w-full bg-[#1C3879] rounded-[2px] p-5 flex flex-col justify-between text-paperLight">
+                  <div class="pl-2">
+                    <span class="block text-[8px] uppercase tracking-micro text-paperLight/75 mb-2">Marcus Vance</span>
+                    <div class="w-6 h-[1px] bg-paperLight/30"></div>
+                  </div>
+                  <div class="pl-2">
+                    <h2 class="font-serif text-2xl leading-tight font-medium text-paperLight">
+                      Salt <span class="italic font-normal">&amp;</span><br>Iron
+                    </h2>
+                    <p class="mt-2 text-[8.5px] uppercase tracking-widest text-paperLight/70">Collected Essays</p>
+                  </div>
+                </div>
+              </button>
+              <div class="mt-4 text-paperLight">
+                <h3 class="font-serif text-lg font-medium leading-snug group-hover:text-ochre transition-colors">
+                  <button onclick="openBookModal('salt')" class="text-left">Salt &amp; Iron</button>
+                </h3>
+                <p class="text-[11px] text-paperLight/70 mt-0.5">Essays &bull; Graywolf Press</p>
+              </div>
+            </article>
+
+            <!-- Book 3: Poetry / Meditations -->
+            <article class="book-card group flex flex-col">
+              <div class="flex items-center justify-between text-[9.5px] uppercase tracking-micro text-inkMuted mb-2.5 px-0.5">
+                <span>Meditations</span>
+                <span>2020</span>
+              </div>
+              <button onclick="openBookModal('sunday')" class="text-left bg-paperLight p-5 sm:p-6 rounded-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ochre">
+                <div class="book-cover aspect-[2/3] w-full bg-[#C9A43B] rounded-[2px] p-5 flex flex-col justify-between text-ink">
+                  <div class="pl-2">
+                    <span class="block text-[8px] uppercase tracking-micro text-ink/75 mb-2">Marcus Vance</span>
+                    <div class="w-6 h-[1px] bg-ink/30"></div>
+                  </div>
+                  <div class="pl-2">
+                    <h2 class="font-serif text-2xl leading-tight font-semibold text-ink">
+                      Sunday<br><span class="italic font-normal">Morning</span><br>Blues
+                    </h2>
+                    <p class="mt-2 text-[8.5px] uppercase tracking-widest text-ink/75">Verse &amp; Prose</p>
+                  </div>
+                </div>
+              </button>
+              <div class="mt-4 text-paperLight">
+                <h3 class="font-serif text-lg font-medium leading-snug group-hover:text-ochre transition-colors">
+                  <button onclick="openBookModal('sunday')" class="text-left">Sunday Morning Blues</button>
+                </h3>
+                <p class="text-[11px] text-paperLight/70 mt-0.5">Poems &bull; Copper Canyon</p>
+              </div>
+            </article>
+
+            <!-- Book 4: Debut Novella -->
+            <article class="book-card group flex flex-col">
+              <div class="flex items-center justify-between text-[9.5px] uppercase tracking-micro text-inkMuted mb-2.5 px-0.5">
+                <span>Debut</span>
+                <span>2018</span>
+              </div>
+              <button onclick="openBookModal('letters')" class="text-left bg-paperLight p-5 sm:p-6 rounded-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-ochre">
+                <div class="book-cover aspect-[2/3] w-full bg-[#151821] rounded-[2px] p-5 flex flex-col justify-between text-paperLight">
+                  <div class="pl-2">
+                    <span class="block text-[8px] uppercase tracking-micro text-ochre/80 mb-2">Marcus Vance</span>
+                    <div class="w-6 h-[1px] bg-ochre/40"></div>
+                  </div>
+                  <div class="pl-2">
+                    <h2 class="font-serif text-xl leading-tight font-medium text-ochre">
+                      Letters <span class="italic font-normal text-paperLight">to</span><br>My Father
+                    </h2>
+                    <p class="mt-2 text-[8.5px] uppercase tracking-widest text-paperLight/65">A Novella</p>
+                  </div>
+                </div>
+              </button>
+              <div class="mt-4 text-paperLight">
+                <h3 class="font-serif text-lg font-medium leading-snug group-hover:text-ochre transition-colors">
+                  <button onclick="openBookModal('letters')" class="text-left">Letters to My Father</button>
+                </h3>
+                <p class="text-[11px] text-paperLight/70 mt-0.5">Fiction &bull; Beacon Press</p>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Retailer Bar inside Deep Navy Section -->
+          <div class="pt-16 pb-16 sm:pt-20 sm:pb-20 text-center text-paperLight border-t border-paperLight/10 mt-14">
+            <p class="font-serif text-2xl sm:text-3xl font-normal tracking-wide mb-7">
+              <span class="italic">Books</span> are available on
+            </p>
+            <div class="flex flex-wrap justify-center items-center gap-x-8 sm:gap-x-12 gap-y-4 text-xs sm:text-[13px] tracking-wide text-paperLight/80">
+              <a href="#featured" onclick="showToast('Redirecting to Bookshop.org independent listing...')" class="hover:text-ochre transition-colors">Bookshop.org</a>
+              <a href="#featured" onclick="showToast('Redirecting to Barnes & Noble...')" class="hover:text-ochre transition-colors">Barnes &amp; Noble</a>
+              <a href="#featured" onclick="showToast('Redirecting to Amazon Books...')" class="hover:text-ochre transition-colors">Amazon</a>
+              <a href="#featured" onclick="showToast('Redirecting to Target Books...')" class="hover:text-ochre transition-colors">Target</a>
+              <a href="#featured" onclick="showToast('Finding local indie bookstores near you...')" class="hover:text-ochre transition-colors">IndieBound</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED BOOK SPOTLIGHT ==================== -->
+    <section id="featured" class="grid grid-cols-1 lg:grid-cols-2">
+      <!-- Left: Warm Parchment / Sand Panel -->
+      <div class="bg-sand py-16 sm:py-24 px-8 flex items-center justify-center">
+        <div class="w-56 sm:w-64">
+          <div class="book-cover aspect-[2/3] w-full bg-plum rounded-[3px] p-7 flex flex-col justify-between text-paperLight shadow-2xl">
+            <div class="pl-2">
+              <span class="block text-[9px] uppercase tracking-micro text-ochre mb-2.5">Marcus Vance</span>
+              <div class="w-8 h-[1px] bg-ochre/60"></div>
+            </div>
+            <div class="pl-2 my-auto">
+              <h3 class="font-serif text-3xl sm:text-4xl leading-[1.08] font-medium text-paperLight">
+                The Weight<br><span class="italic font-normal text-ochre">of</span> Grace
+              </h3>
+            </div>
+            <div class="pl-2 border-t border-paperLight/15 pt-3">
+              <p class="text-[8.5px] uppercase tracking-micro text-paperLight/75">
+                A Memoir of Faith &amp; Reckoning
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Crisp Paper Panel -->
+      <div class="bg-paperLight py-16 sm:py-24 px-8 sm:px-14 lg:px-20 flex flex-col justify-center">
+        <div class="max-w-md">
+          <p class="text-[10px] uppercase tracking-micro text-inkMuted font-medium mb-4">
+            National Bestseller &bull; Hardcover &amp; Audio
+          </p>
+          <h2 class="font-serif text-3xl sm:text-[42px] leading-[1.12] text-ink font-normal">
+            The Weight of Grace: <span class="italic">a memoir of weight, faith and getting back up</span>
+          </h2>
+          <p class="mt-5 text-sm sm:text-[15px] leading-relaxed text-inkMuted font-normal">
+            Raised between a storefront pulpit in South Carolina and the quiet expectations of Black manhood, Marcus Vance examines the inheritances we carry in our bodies—and the slow, unglamorous work of setting them down.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-5">
+            <button onclick="openBookModal('grace')" class="bg-ochre hover:bg-ochreDark text-ink font-medium text-[11px] uppercase tracking-micro px-6 py-3.5 rounded-[2px] transition-colors inline-flex items-center gap-3">
+              <span>Order the Book</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button onclick="openExcerptModal()" class="text-[11px] uppercase tracking-micro font-medium text-ink hover:text-plum border-b border-ink/40 hover:border-plum pb-1 transition-colors">
+              Read an Excerpt
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDITORIAL PRESS QUOTE BANNER ==================== -->
+    <section id="press" class="bg-plum text-paperLight py-16 sm:py-24 px-6">
+      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-8">
+        <div class="max-w-2xl text-center sm:text-left">
+          <blockquote id="quote-text" class="quote-fade font-serif italic text-2xl sm:text-3xl md:text-[34px] leading-snug text-paperLight font-normal">
+            “Vance writes with the unhurried precision of a carpenter and the moral clarity of a witness who refuses to look away.”
+          </blockquote>
+          <p id="quote-source" class="quote-fade mt-5 text-[10px] sm:text-[11px] uppercase tracking-micro text-ochre font-medium">
+            The New York Times Book Review
+          </p>
+
+          <!-- Pagination Dots -->
+          <div class="flex items-center justify-center sm:justify-start gap-2.5 mt-7" role="tablist" aria-label="Press quotes">
+            <button onclick="setQuote(0)" id="dot-0" class="w-2 h-2 rounded-full bg-paperLight transition-all" aria-label="Quote 1"></button>
+            <button onclick="setQuote(1)" id="dot-1" class="w-2 h-2 rounded-full bg-paperLight/30 hover:bg-paperLight/60 transition-all" aria-label="Quote 2"></button>
+            <button onclick="setQuote(2)" id="dot-2" class="w-2 h-2 rounded-full bg-paperLight/30 hover:bg-paperLight/60 transition-all" aria-label="Quote 3"></button>
+          </div>
+        </div>
+
+        <!-- Circular Next/Prev Controls -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button onclick="prevQuote()" aria-label="Previous review" class="w-11 h-11 rounded-full border border-paperLight/30 hover:border-paperLight flex items-center justify-center text-paperLight/80 hover:text-paperLight transition-colors">
+            &larr;
+          </button>
+          <button onclick="nextQuote()" aria-label="Next review" class="w-11 h-11 rounded-full border border-paperLight/30 hover:border-paperLight flex items-center justify-center text-paperLight/80 hover:text-paperLight transition-colors">
+            &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AUTHOR BIO SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-28 px-6">
+      <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-center">
+        
+        <!-- Left: Moody Monochrome Author Portrait -->
+        <div class="md:col-span-5">
+          <figure class="relative bg-[#1E1E1E] rounded-[2px] overflow-hidden shadow-lg aspect-[4/5]">
+            <img 
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+              alt="Monochrome editorial portrait of Marcus Vance"
+              onerror="this.src='https://placehold.co/600x750/1E1E1E/EAE6DF?text=Marcus+Vance'"
+              class="w-full h-full object-cover grayscale contrast-125 brightness-90"
+            />
+            <figcaption class="absolute bottom-3 left-3.5 text-[9px] uppercase tracking-micro text-paperLight/75 bg-ink/60 backdrop-blur-xs px-2 py-1 rounded-[1px]">
+              Portrait by Elena Vance
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Right: Grounded Literary Biography -->
+        <div class="md:col-span-7">
+          <p class="text-[10px] uppercase tracking-micro text-inkMuted font-medium mb-3">
+            About the Author
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl leading-tight text-ink font-normal">
+            <span class="italic">He writes</span> what men are told not to say.
+          </h2>
+          <div class="mt-5 space-y-4 text-sm sm:text-[15px] leading-relaxed text-inkMuted">
+            <p>
+              Marcus Vance is the author of four books of nonfiction, poetry, and fiction exploring memory, Black masculinity, and the quiet architecture of grace. His essays have appeared in <span class="italic text-ink">The Atlantic</span>, <span class="italic text-ink">Harper’s Magazine</span>, and <span class="italic text-ink">The Paris Review</span>.
+            </p>
+            <p>
+              A former high school literature teacher and recipient of a Whiting Award in Nonfiction, he divides his time between Brooklyn and the South Carolina Lowcountry.
+            </p>
+          </div>
+          <div class="mt-7 pt-5 border-t hairline flex items-center gap-6 text-[11px] uppercase tracking-micro font-medium text-ink">
+            <a href="#press" class="hover:text-plum transition-colors">Full Biography &rarr;</a>
+            <a href="#events" class="hover:text-plum transition-colors">Speaking Inquiries &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== EVENTS & READINGS ==================== -->
+    <section id="events" class="pb-24 sm:pb-32 px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="flex items-baseline justify-between mb-6">
+          <h2 class="font-serif text-2xl sm:text-3xl text-ink font-normal">
+            <span class="italic">Come</span> say hello
+          </h2>
+          <span class="text-[10px] uppercase tracking-micro text-inkMuted">2026 Reading Tour</span>
+        </div>
+
+        <div class="border-t hairline divide-y hairline">
+          <!-- Event Row 1 -->
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 group">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-10">
+              <span class="font-serif text-lg font-medium text-ink w-24 shrink-0">Dec 05</span>
+              <span class="text-xs sm:text-sm font-medium text-ink w-40 shrink-0">Brooklyn, NY</span>
+              <span class="text-xs sm:text-sm text-inkMuted">Greenlight Bookstore &bull; In conversation with Dawnie Walton</span>
+            </div>
+            <button onclick="openRsvpModal('Dec 05 — Brooklyn, NY', 'Greenlight Bookstore')" class="self-start sm:self-auto text-[10px] uppercase tracking-micro font-medium text-ink group-hover:text-plum transition-colors">
+              RSVP &rarr;
+            </button>
+          </div>
+
+          <!-- Event Row 2 -->
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 group">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-10">
+              <span class="font-serif text-lg font-medium text-ink w-24 shrink-0">Jan 18</span>
+              <span class="text-xs sm:text-sm font-medium text-ink w-40 shrink-0">Chicago, IL</span>
+              <span class="text-xs sm:text-sm text-inkMuted">Seminary Co-op Bookstores &bull; Reading &amp; Signing</span>
+            </div>
+            <button onclick="openRsvpModal('Jan 18 — Chicago, IL', 'Seminary Co-op Bookstores')" class="self-start sm:self-auto text-[10px] uppercase tracking-micro font-medium text-ink group-hover:text-plum transition-colors">
+              RSVP &rarr;
+            </button>
+          </div>
+
+          <!-- Event Row 3 -->
+          <div class="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 group">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-10">
+              <span class="font-serif text-lg font-medium text-ink w-24 shrink-0">Feb 09</span>
+              <span class="text-xs sm:text-sm font-medium text-ink w-40 shrink-0">Atlanta, GA</span>
+              <span class="text-xs sm:text-sm text-inkMuted">Auburn Avenue Research Library &bull; Evening Lecture</span>
+            </div>
+            <button onclick="openRsvpModal('Feb 09 — Atlanta, GA', 'Auburn Avenue Research Library')" class="self-start sm:self-auto text-[10px] uppercase tracking-micro font-medium text-ink group-hover:text-plum transition-colors">
+              RSVP &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NEWSLETTER ==================== -->
+    <section id="newsletter" class="bg-paperLight py-20 sm:py-24 px-6 border-t hairline">
+      <div class="max-w-lg mx-auto text-center">
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink font-normal">
+          Letters, <span class="italic">once a month</span>
+        </h2>
+        <p class="mt-3 text-xs sm:text-sm text-inkMuted leading-relaxed">
+          Unpublished notes, reading lists, and essays on faith and craft. Sent on the first Sunday of each month.
+        </p>
+
+        <form onsubmit="handleSubscribe(event)" class="mt-8 flex items-center border-b border-ink/40 focus-within:border-ink pb-2 transition-colors">
+          <label for="email-input" class="sr-only">Email address</label>
+          <input 
+            id="email-input"
+            type="email" 
+            required
+            placeholder="Your email address" 
+            class="w-full bg-transparent text-sm text-ink placeholder-inkMuted/60 focus:outline-none pr-4"
+          />
+          <button type="submit" class="shrink-0 text-[10px] uppercase tracking-micro font-semibold text-ink hover:text-plum transition-colors">
+            Subscribe &rarr;
+          </button>
+        </form>
+        <p id="newsletter-feedback" class="hidden mt-3 text-xs font-serif italic text-plum"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MINIMAL FOOTER ==================== -->
+  <footer class="bg-plum text-paperLight/75 py-8 px-6 text-[10px] uppercase tracking-micro">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="font-serif text-sm font-semibold tracking-wordmark text-paperLight">Marcus Vance</span>
+      <div class="flex items-center gap-6">
+        <a href="#books" class="hover:text-paperLight transition-colors">Books</a>
+        <a href="#about" class="hover:text-paperLight transition-colors">Literary Agency</a>
+        <a href="#press" class="hover:text-paperLight transition-colors">Press</a>
+      </div>
+      <span>&copy; 2026 Marcus Vance</span>
+    </div>
+  </footer>
+
+  <!-- ==================== EXCERPT READER MODAL ==================== -->
+  <div id="excerpt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="excerpt-title">
+    <div class="bg-paperLight max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-[2px] shadow-2xl border hairline p-7 sm:p-12 relative">
+      <button onclick="closeModal('excerpt-modal')" aria-label="Close excerpt" class="absolute top-5 right-6 text-inkMuted hover:text-ink text-xl leading-none">
+        &times;
+      </button>
+      <p class="text-[10px] uppercase tracking-micro text-inkMuted mb-2">Excerpt &bull; Chapter One</p>
+      <h3 id="excerpt-title" class="font-serif text-3xl text-ink font-normal mb-6">
+        The Weight of Grace
+      </h3>
+      <div class="space-y-4 font-serif text-lg sm:text-xl leading-relaxed text-ink/90">
+        <p>
+          <span class="float-left font-serif text-5xl leading-[0.8] pr-3 pt-1 text-plum">M</span>y father kept his Sunday shoes in a cedar box beneath the floorboards of the hall closet, wrapped in torn sheets of the <span class="italic">Charleston News and Courier</span>. Before he ever spoke a word from the pulpit, he spent forty minutes every Saturday night working oxblood polish into the creases with an old cotton undershirt.
+        </p>
+        <p>
+          “A man is judged first by what holds him up,” he told me once, not looking up from his rag. He did not mean leather or Goodyear welts. He meant posture. He meant the refusal to let anyone see the strain in your shoulders when the rent came due in November.
+        </p>
+        <p>
+          It took me thirty years to understand that silence is its own kind of weight—and that setting it down is not a failure of strength, but the beginning of grace.
+        </p>
+      </div>
+      <div class="mt-8 pt-6 border-t hairline flex items-center justify-between">
+        <span class="text-[10px] uppercase tracking-micro text-inkMuted">Farrar, Straus &amp; Giroux &bull; 288 Pages</span>
+        <button onclick="closeModal('excerpt-modal'); openBookModal('grace')" class="bg-ochre hover:bg-ochreDark text-ink text-[10px] uppercase tracking-micro font-medium px-5 py-2.5 rounded-[2px] transition-colors">
+          Acquire Hardcover &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOOK DETAIL / ORDER MODAL ==================== -->
+  <div id="book-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-4 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-paperLight max-w-lg w-full rounded-[2px] shadow-2xl border hairline p-7 sm:p-9 relative">
+      <button onclick="closeModal('book-modal')" aria-label="Close modal" class="absolute top-5 right-6 text-inkMuted hover:text-ink text-xl leading-none">
+        &times;
+      </button>
+      <p id="modal-book-meta" class="text-[10px] uppercase tracking-micro text-inkMuted mb-2"></p>
+      <h3 id="modal-book-title" class="font-serif text-3xl text-ink font-normal mb-3"></h3>
+      <p id="modal-book-desc" class="text-sm leading-relaxed text-inkMuted mb-6"></p>
+      
+      <p class="text-[10px] uppercase tracking-micro text-ink font-medium mb-3">Select a Bookseller</p>
+      <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <button onclick="showToast('Opening Bookshop.org in a new tab...'); closeModal('book-modal')" class="border hairline hover:border-ink py-2.5 px-3 text-left flex justify-between items-center transition-colors">
+          <span>Bookshop.org</span><span>&nearr;</span>
+        </button>
+        <button onclick="showToast('Opening Barnes & Noble in a new tab...'); closeModal('book-modal')" class="border hairline hover:border-ink py-2.5 px-3 text-left flex justify-between items-center transition-colors">
+          <span>Barnes &amp; Noble</span><span>&nearr;</span>
+        </button>
+        <button onclick="showToast('Opening IndieBound local search...'); closeModal('book-modal')" class="border hairline hover:border-ink py-2.5 px-3 text-left flex justify-between items-center transition-colors">
+          <span>Local Indie</span><span>&nearr;</span>
+        </button>
+        <button onclick="showToast('Opening Audible / Libro.fm...'); closeModal('book-modal')" class="border hairline hover:border-ink py-2.5 px-3 text-left flex justify-between items-center transition-colors">
+          <span>Libro.fm Audio</span><span>&nearr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RSVP MODAL ==================== -->
+  <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-4 sm:p-6" role="dialog" aria-modal="true">
+    <div class="bg-paperLight max-w-md w-full rounded-[2px] shadow-2xl border hairline p-7 sm:p-9 relative">
+      <button onclick="closeModal('rsvp-modal')" aria-label="Close RSVP" class="absolute top-5 right-6 text-inkMuted hover:text-ink text-xl leading-none">
+        &times;
+      </button>
+      <p class="text-[10px] uppercase tracking-micro text-inkMuted mb-2">Reading &amp; Conversation</p>
+      <h3 id="rsvp-event-title" class="font-serif text-2xl text-ink font-normal mb-1"></h3>
+      <p id="rsvp-event-venue" class="text-xs text-inkMuted mb-6"></p>
+      
+      <form onsubmit="submitRsvp(event)" class="space-y-4">
+        <div>
+          <label class="block text-[10px] uppercase tracking-micro text-inkMuted mb-1">Full Name</label>
+          <input type="text" required placeholder="James Baldwin" class="w-full bg-transparent border-b border-ink/30 focus:border-ink py-2 text-sm focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-[10px] uppercase tracking-micro text-inkMuted mb-1">Email for Seat Confirmation</label>
+          <input type="email" required placeholder="reader@example.com" class="w-full bg-transparent border-b border-ink/30 focus:border-ink py-2 text-sm focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full mt-2 bg-plum hover:bg-plum/90 text-paperLight text-[11px] uppercase tracking-micro font-medium py-3 rounded-[2px] transition-colors">
+          Reserve Seat
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SUBTLE EDITORIAL TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-ink text-paperLight text-xs px-4 py-3 rounded-[2px] shadow-lg border border-paperLight/15">
+  </div>
+
+  <script>
+    // Press Quotes Data
+    const quotes = [
+      {
+        text: "“Vance writes with the unhurried precision of a carpenter and the moral clarity of a witness who refuses to look away.”",
+        source: "The New York Times Book Review"
+      },
+      {
+        text: "“An extraordinary meditation on inheritance, faith, and the quiet courage required to speak plainly about grief.”",
+        source: "The Atlantic"
+      },
+      {
+        text: "“Every sentence feels weighed on a jeweler’s scale—spare, resonant, and deeply humane.”",
+        source: "The Paris Review"
+      }
+    ];
+
+    let currentQuote = 0;
+
+    function updateQuoteDisplay() {
+      const textEl = document.getElementById('quote-text');
+      const sourceEl = document.getElementById('quote-source');
+      
+      textEl.style.opacity = '0';
+      sourceEl.style.opacity = '0';
+
+      setTimeout(() => {
+        textEl.textContent = quotes[currentQuote].text;
+        sourceEl.textContent = quotes[currentQuote].source;
+        textEl.style.opacity = '1';
+        sourceEl.style.opacity = '1';
+
+        // Update dots
+        quotes.forEach((_, idx) => {
+          const dot = document.getElementById(`dot-${idx}`);
+          if (idx === currentQuote) {
+            dot.classList.remove('bg-paperLight/30');
+            dot.classList.add('bg-paperLight');
+          } else {
+            dot.classList.remove('bg-paperLight');
+            dot.classList.add('bg-paperLight/30');
+          }
+        });
+      }, 220);
+    }
+
+    function nextQuote() {
+      currentQuote = (currentQuote + 1) % quotes.length;
+      updateQuoteDisplay();
+    }
+
+    function prevQuote() {
+      currentQuote = (currentQuote - 1 + quotes.length) % quotes.length;
+      updateQuoteDisplay();
+    }
+
+    function setQuote(index) {
+      currentQuote = index;
+      updateQuoteDisplay();
+    }
+
+    // Book Catalog Data
+    const books = {
+      grace: {
+        meta: "Memoir • 2024 • Farrar, Straus & Giroux",
+        title: "The Weight of Grace",
+        desc: "A candid, deeply moving memoir examining fatherhood, church heritage, and the unspoken emotional ledgers carried by Black men across generations."
+      },
+      salt: {
+        meta: "Collected Essays • 2022 • Graywolf Press",
+        title: "Salt & Iron",
+        desc: "Twelve essays on American memory, Southern landscapes, music, and the rituals that sustain communities through seasons of upheaval."
+      },
+      sunday: {
+        meta: "Poems & Prose • 2020 • Copper Canyon Press",
+        title: "Sunday Morning Blues",
+        desc: "Lyrics and short meditations written in the quiet hours before dawn, tracing the intersection of sacred music and everyday longing."
+      },
+      letters: {
+        meta: "Novella • 2018 • Beacon Press",
+        title: "Letters to My Father",
+        desc: "An intimate epistolary portrait of reconciliation between a son in New York and an aging carpenter in coastal South Carolina."
+      }
+    };
+
+    function openBookModal(bookKey) {
+      const book = books[bookKey];
+      if (!book) return;
+      document.getElementById('modal-book-meta').textContent = book.meta;
+      document.getElementById('modal-book-title').textContent = book.title;
+      document.getElementById('modal-book-desc').textContent = book.desc;
+      openModal('book-modal');
+    }
+
+    function openExcerptModal() {
+      openModal('excerpt-modal');
+    }
+
+    function openRsvpModal(title, venue) {
+      document.getElementById('rsvp-event-title').textContent = title;
+      document.getElementById('rsvp-event-venue').textContent = venue;
+      openModal('rsvp-modal');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // Close modals on backdrop click or Escape key
+    window.addEventListener('click', (e) => {
+      ['excerpt-modal', 'book-modal', 'rsvp-modal'].forEach(id => {
+        const modal = document.getElementById(id);
+        if (e.target === modal) closeModal(id);
+      });
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['excerpt-modal', 'book-modal', 'rsvp-modal'].forEach(closeModal);
+      }
+    });
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const input = document.getElementById('email-input');
+      const feedback = document.getElementById('newsletter-feedback');
+      feedback.textContent = `Thank you. ${input.value} has been added to the monthly letter.`;
+      feedback.classList.remove('hidden');
+      input.value = '';
+    }
+
+    function submitRsvp(e) {
+      e.preventDefault();
+      closeModal('rsvp-modal');
+      showToast('Your seat has been reserved. Check your inbox for details.');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+  </script>
+</body>
+</html>

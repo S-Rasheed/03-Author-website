@@ -1,0 +1,1074 @@
+<title>D. Marshall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&family=Libre+Franklin:wght@300;400;500;600&display=swap">
+
+<style>
+/* Single dark theme — deliberate navy + gold commitment */
+:root {
+  color-scheme: dark;
+
+  --navy: #0c1025;
+  --navy-light: #111735;
+  --navy-mid: #161d42;
+  --cream: #f4efe4;
+  --cream-dark: #e8e0d0;
+  --gold: #c9a84c;
+  --gold-dim: #a08838;
+  --gold-glow: rgba(201, 168, 76, 0.15);
+  --white: #ffffff;
+  --text-light: #c8c4bc;
+  --text-muted: #8a8580;
+  --text-dark: #2a2520;
+
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+  --ui: 'Inter', sans-serif;
+
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --max-w: 1200px;
+}
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter-r);
+}
+
+.full-bleed {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter-r);
+}
+
+.eyebrow {
+  font-family: var(--ui);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ═══════════════════════════════════════
+   NAV
+   ═══════════════════════════════════════ */
+nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 100;
+  background: var(--navy);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 101;
+  background: var(--navy);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  padding-block: 1rem;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.nav-monogram {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.nav-name {
+  font-family: var(--ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.nav-name small {
+  display: block;
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  margin-top: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  margin-right: 2rem;
+}
+
+.nav-links a {
+  font-family: var(--ui);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+
+.nav-links a.active {
+  color: var(--white);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--gold);
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  padding: 0.55rem 1.2rem;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s;
+}
+
+.nav-cta svg { width: 14px; height: 14px; fill: currentColor; }
+.nav-cta:hover { background: var(--gold); color: var(--navy); }
+
+/* ═══════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 520px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 520px;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 4rem;
+  padding-left: var(--gutter);
+  padding-right: 3rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* Gold vertical accent line */
+.hero-left::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--gutter) - 8px);
+  top: 3rem;
+  bottom: 3rem;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+  opacity: 0.4;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(2.8rem, 5.5vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--white);
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 .gold { color: var(--gold); }
+
+.hero-sub {
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text-light);
+  max-width: 38ch;
+  margin-bottom: 2rem;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--ui);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  background: rgba(201, 168, 76, 0.15);
+  border: 1px solid var(--gold-dim);
+  padding: 0.75rem 1.8rem;
+  border-radius: 3px;
+  text-decoration: none;
+  width: fit-content;
+  transition: background 0.3s, border-color 0.3s;
+}
+.hero-btn:hover { background: rgba(201, 168, 76, 0.25); border-color: var(--gold); }
+.hero-btn svg { width: 12px; height: 12px; fill: var(--gold); }
+
+/* Right side — portrait placeholder */
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-portrait {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--navy-mid) 0%, var(--navy-light) 50%, var(--navy) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-portrait-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-portrait-inner svg {
+  width: 280px;
+  height: 380px;
+  opacity: 0.08;
+}
+
+/* Gold decorative curve top-right */
+.hero-right::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  opacity: 0.2;
+  z-index: 2;
+}
+
+/* Vertical text on right edge */
+.hero-vertical {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font-family: var(--ui);
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* ═══════════════════════════════════════
+   ABOUT SECTION — cream background
+   ═══════════════════════════════════════ */
+.about {
+  background: var(--cream);
+  color: var(--text-dark);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr 0.9fr;
+  min-height: 380px;
+}
+
+/* Left column — books stack */
+.about-books {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  padding: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.books-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.book-spine {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1.2rem;
+  font-family: var(--ui);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  position: relative;
+}
+
+.book-spine::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+}
+
+.book-spine:nth-child(1)::before { background: #2a5a8c; }
+.book-spine:nth-child(2)::before { background: #c9a84c; }
+.book-spine:nth-child(3)::before { background: #6a3a2a; }
+
+.books-visual {
+  width: 160px;
+  height: 180px;
+  position: relative;
+}
+
+.book-block {
+  position: absolute;
+  width: 130px;
+  height: 28px;
+  border-radius: 2px;
+  left: 10px;
+}
+
+.book-block:nth-child(1) { background: #1e3a5c; bottom: 0; transform: rotate(-2deg); width: 140px; }
+.book-block:nth-child(2) { background: #2a4a70; bottom: 26px; transform: rotate(-1deg); width: 135px; }
+.book-block:nth-child(3) { background: #1a2e4e; bottom: 52px; transform: rotate(0.5deg); }
+.book-block:nth-child(4) { background: #243d60; bottom: 78px; transform: rotate(-0.5deg); width: 138px; }
+.book-block:nth-child(5) { background: #1e3550; bottom: 104px; transform: rotate(1deg); width: 125px; }
+
+.book-label {
+  position: absolute;
+  right: -10px;
+  font-family: var(--ui);
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0.25rem 0.6rem;
+  background: rgba(201, 168, 76, 0.12);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+}
+
+.book-label:nth-child(6) { bottom: 85px; }
+.book-label:nth-child(7) { bottom: 52px; }
+.book-label:nth-child(8) { bottom: 19px; }
+
+/* Center column — bio */
+.about-bio {
+  padding: 3.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-bio .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.about-bio .eyebrow::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.about-bio h2 {
+  font-family: var(--display);
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 1.2rem;
+  line-height: 1.15;
+}
+
+.about-bio p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #5c5548;
+  margin-bottom: 1.5rem;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--ui);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.text-link:hover { color: var(--gold-dim); }
+.text-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+/* Right column — quote */
+.about-quote {
+  padding: 3.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--cream-dark);
+}
+
+.about-quote .q-mark {
+  font-family: var(--display);
+  font-size: 4rem;
+  color: var(--gold);
+  line-height: 0.8;
+  margin-bottom: 0.5rem;
+}
+
+.about-quote blockquote {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-dark);
+}
+
+.about-quote cite {
+  display: block;
+  font-family: var(--ui);
+  font-style: normal;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 1.5rem;
+}
+
+/* ═══════════════════════════════════════
+   FEATURED BOOKS — dark
+   ═══════════════════════════════════════ */
+.featured-books {
+  background: var(--navy);
+  padding-block: 4.5rem;
+}
+
+.featured-books-inner {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.fb-left .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.fb-left .eyebrow::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.fb-left h2 {
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.fb-left p {
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--text-light);
+  max-width: 36ch;
+  margin-bottom: 1.5rem;
+}
+
+.fb-left .text-link { color: var(--gold); }
+.fb-left .text-link:hover { color: var(--white); }
+
+.fb-right {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.fb-card {
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.fb-card:hover { transform: translateY(-4px); }
+
+.fb-cover {
+  aspect-ratio: 2/3;
+  background: linear-gradient(160deg, var(--navy-mid), #0a0e1e);
+  border: 1px solid var(--gold-glow);
+  border-top: 3px solid var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.8rem;
+}
+
+.fb-cover::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(201, 168, 76, 0.08), transparent);
+}
+
+.fb-cover .cover-art {
+  width: 60%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.1), rgba(201, 168, 76, 0.02));
+  border-radius: 50%;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fb-cover .cover-art svg {
+  width: 50%;
+  height: 50%;
+  opacity: 0.3;
+  fill: var(--gold);
+}
+
+.fb-cover .cover-title {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+}
+
+.fb-cover .cover-author {
+  font-family: var(--ui);
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.fb-card-title {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.fb-card-tags {
+  font-family: var(--ui);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* ═══════════════════════════════════════
+   BOTTOM BAND — quote + newsletter
+   ═══════════════════════════════════════ */
+.bottom-band {
+  background: var(--navy-light);
+  border-top: 1px solid rgba(201, 168, 76, 0.1);
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 160px;
+}
+
+.bottom-quote {
+  padding: 2.5rem;
+  padding-left: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  border-right: 1px solid rgba(201, 168, 76, 0.1);
+}
+
+.bottom-quote .q-mark {
+  font-family: var(--display);
+  font-size: 3rem;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.bottom-quote blockquote {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--white);
+}
+
+.bottom-quote cite {
+  display: block;
+  font-family: var(--ui);
+  font-style: normal;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 0.5rem;
+}
+
+.bottom-nl {
+  padding: 2.5rem;
+  padding-right: var(--gutter-r);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.bottom-nl .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.bottom-nl .eyebrow::after {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.bottom-nl p {
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+.nl-row {
+  display: flex;
+  gap: 0;
+  margin-top: 0.3rem;
+}
+
+.nl-row input {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  padding: 0.7rem 1rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-right: none;
+  border-radius: 30px 0 0 30px;
+  color: var(--white);
+  outline: none;
+  flex: 1;
+  min-width: 0;
+}
+.nl-row input::placeholder { color: var(--text-muted); }
+.nl-row input:focus { border-color: var(--gold); }
+
+.nl-row button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.25s;
+  margin-left: -1px;
+}
+.nl-row button:hover { background: #d4b35a; }
+.nl-row button svg { width: 16px; height: 16px; fill: var(--navy); }
+
+/* ═══════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════ */
+footer {
+  background: var(--navy);
+  padding-block: 2.5rem 1.5rem;
+  border-top: 1px solid rgba(201, 168, 76, 0.08);
+}
+
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.08);
+  margin-bottom: 1.2rem;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.footer-brand .fm {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--gold);
+}
+
+.footer-brand .fname {
+  font-family: var(--ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+}
+.footer-links a {
+  font-family: var(--ui);
+  font-size: 0.75rem;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.footer-links a:hover { color: var(--white); }
+
+.footer-social {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.footer-social a {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: border-color 0.25s, color 0.25s;
+}
+.footer-social a:hover { border-color: var(--gold); color: var(--white); }
+.footer-social a svg { width: 14px; height: 14px; fill: currentColor; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-copy {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.footer-motto {
+  font-family: var(--ui);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════ */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-right { min-height: 300px; }
+  .hero-vertical { display: none; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-books { min-height: 220px; }
+  .about-quote { border-left: none; border-top: 1px solid var(--cream-dark); }
+  .featured-books-inner { grid-template-columns: 1fr; }
+  .fb-right { grid-template-columns: repeat(3, 1fr); }
+  .bottom-grid { grid-template-columns: 1fr; }
+  .bottom-quote { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.1); }
+  .footer-main { flex-direction: column; gap: 1.5rem; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+  .footer-bottom { flex-direction: column; gap: 0.8rem; }
+}
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .fb-right { grid-template-columns: 1fr 1fr; }
+  .fb-card:nth-child(3) { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade { opacity: 0; transform: translateY(14px); animation: fadeUp 0.65s ease forwards; }
+  .fade.d1 { animation-delay: 0.1s; }
+  .fade.d2 { animation-delay: 0.2s; }
+  @keyframes fadeUp { to { opacity: 1; transform: none; } }
+}
+</style>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-inner wrap">
+    <a href="#" class="nav-brand">
+      <span class="nav-monogram">DM</span>
+      <span class="nav-name">D. Marshall<small>Author</small></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#books">Books</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#">Media</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#connect">Newsletter</a></li>
+    </ul>
+    <a href="#books" class="nav-cta">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      Buy Books
+    </a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left fade">
+      <span class="eyebrow">The Power of Story</span>
+      <h1>Words for a<br><span class="gold">Brighter Tomorrow.</span></h1>
+      <p class="hero-sub">D. Marshall writes stories that explore identity, resilience, and the pursuit of a more just world.</p>
+      <a href="#books" class="hero-btn">
+        Explore Books
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-portrait">
+        <div class="hero-portrait-inner">
+          <svg viewBox="0 0 200 380" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="90" rx="55" ry="65" fill="currentColor"/>
+            <rect x="60" y="145" width="80" height="10" rx="5" fill="currentColor" opacity="0.6"/>
+            <path d="M35 380 Q40 200 100 175 Q160 200 165 380Z" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-vertical">Author / Storyteller / Visionary</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <!-- Books stack -->
+    <div class="about-books">
+      <div class="books-visual">
+        <div class="book-block"></div>
+        <div class="book-block"></div>
+        <div class="book-block"></div>
+        <div class="book-block"></div>
+        <div class="book-block"></div>
+        <span class="book-label" style="bottom: 85px;">Resilience</span>
+        <span class="book-label" style="bottom: 52px;">Identity</span>
+        <span class="book-label" style="bottom: 19px;">Impact</span>
+      </div>
+    </div>
+
+    <!-- Bio -->
+    <div class="about-bio">
+      <span class="eyebrow">About the Author</span>
+      <h2>D. Marshall</h2>
+      <p>D. Marshall is a writer, storyteller, and lifelong observer of the human experience. Through his work, he explores identity, resilience, and the pursuit of a meaningful life.</p>
+      <a href="#" class="text-link">
+        Learn More
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Quote -->
+    <div class="about-quote">
+      <div class="q-mark">&ldquo;</div>
+      <blockquote>
+        Stories have the power to heal, challenge, and open new worlds.&rdquo;
+        <cite>&mdash; D. Marshall</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURED BOOKS ═══ -->
+<section class="featured-books" id="books">
+  <div class="wrap featured-books-inner">
+    <div class="fb-left">
+      <span class="eyebrow">Featured Books</span>
+      <h2>Powerful stories.<br>Lasting impact.</h2>
+      <p>Dive into a collection of thought-provoking works that speak to the soul and spark meaningful conversations.</p>
+      <a href="#" class="text-link" style="color: var(--gold);">
+        View All Books
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="fb-right">
+      <div class="fb-card fade">
+        <div class="fb-cover">
+          <div class="cover-art">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/></svg>
+          </div>
+          <div class="cover-title">Born<br>Bold</div>
+          <div class="cover-author">D. Marshall</div>
+        </div>
+        <div class="fb-card-title">Born Bold</div>
+        <div class="fb-card-tags">Courage. Identity. Freedom.</div>
+      </div>
+      <div class="fb-card fade d1">
+        <div class="fb-cover">
+          <div class="cover-art">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="20" height="20" rx="2"/></svg>
+          </div>
+          <div class="cover-title">The Next<br>Chapter</div>
+          <div class="cover-author">D. Marshall</div>
+        </div>
+        <div class="fb-card-title">The Next Chapter</div>
+        <div class="fb-card-tags">New paths. Bigger dreams.</div>
+      </div>
+      <div class="fb-card fade d2">
+        <div class="fb-cover">
+          <div class="cover-art">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2 20L12 4l10 16z"/></svg>
+          </div>
+          <div class="cover-title">The Unseen<br>Bridge</div>
+          <div class="cover-author">D. Marshall</div>
+        </div>
+        <div class="fb-card-title">The Unseen Bridge</div>
+        <div class="fb-card-tags">Connection. Courage. Change.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOTTOM BAND ═══ -->
+<section class="bottom-band">
+  <div class="bottom-grid">
+    <div class="bottom-quote">
+      <div class="q-mark">&ldquo;</div>
+      <div>
+        <blockquote>
+          Great stories don&rsquo;t just entertain&mdash;they stay with you.
+          <cite>D. Marshall</cite>
+        </blockquote>
+      </div>
+    </div>
+    <div class="bottom-nl" id="connect">
+      <span class="eyebrow">Stay Connected</span>
+      <p>Get book updates, event news, and exclusive content.</p>
+      <form class="nl-row" onsubmit="event.preventDefault()">
+        <input type="email" id="email-input" placeholder="Your email address" aria-label="Email address">
+        <button type="submit" aria-label="Subscribe">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="fm">DM</span>
+        <span class="fname">D. Marshall</span>
+      </div>
+      <div class="footer-links">
+        <a href="#">Books</a>
+        <a href="#">About</a>
+        <a href="#">Media</a>
+        <a href="#">Events</a>
+        <a href="#">Newsletter</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z"/></svg></a>
+        <a href="#" aria-label="More" style="font-family: var(--display); font-size: 1rem; font-weight: 700; color: var(--gold);">!</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">&copy; 2026 D. Marshall. All rights reserved.</span>
+      <span class="footer-motto">Write. Inspire. Empower.</span>
+    </div>
+  </div>
+</footer>
