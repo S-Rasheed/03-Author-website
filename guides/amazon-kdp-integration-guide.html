@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon KDP Integration Guide — General Mamba Author Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F1;
+      --fg: #11224E;
+      --fg-muted: #4C5673;
+      --accent: #0077FF;
+      --accent-gold: #D4A341;
+      --surface: #FFFFFF;
+      --surface-alt: #F0EDE5;
+      --border: #D8D3C8;
+      --success: #1A7A4C;
+      --warning: #B35A00;
+      --danger: #C0392B;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      font-size: 15px;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; margin-top: 3rem; margin-bottom: 1rem; border-bottom: 2px solid var(--accent-gold); padding-bottom: 0.5rem; }
+    h3 { font-size: 1.15rem; margin-top: 2rem; margin-bottom: 0.75rem; font-family: 'Inter', sans-serif; font-weight: 700; }
+
+    .subtitle {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .meta {
+      color: var(--fg-muted);
+      font-size: 0.85rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    p { margin-bottom: 1rem; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin: 1.25rem 0;
+    }
+
+    .card-header {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    .badge-recommended { background: var(--success); color: white; }
+    .badge-alternative { background: var(--accent); color: white; }
+    .badge-advanced { background: var(--warning); color: white; }
+
+    .pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 500px) {
+      .pros-cons { grid-template-columns: 1fr; }
+    }
+
+    .pros-cons ul {
+      list-style: none;
+      padding: 0;
+      font-size: 0.85rem;
+    }
+
+    .pros-cons li {
+      padding: 0.3rem 0;
+      padding-left: 1.25rem;
+      position: relative;
+    }
+
+    .pros-cons li::before {
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    .pros li::before { content: "✓"; color: var(--success); }
+    .cons li::before { content: "✗"; color: var(--danger); }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+    }
+
+    .checklist li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .checklist li:last-child { border-bottom: none; }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--accent-gold);
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    .steps li {
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps { padding: 0; }
+
+    code {
+      background: var(--surface-alt);
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.85em;
+      font-family: 'Consolas', 'Monaco', monospace;
+    }
+
+    pre {
+      background: var(--fg);
+      color: var(--bg);
+      padding: 1.25rem;
+      border-radius: 4px;
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.85rem;
+    }
+
+    .comparison-table th, .comparison-table td {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comparison-table th {
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--fg-muted);
+      background: var(--surface-alt);
+    }
+
+    .comparison-table tr:hover td {
+      background: var(--surface);
+    }
+
+    .callout {
+      background: #E8F0FE;
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      font-size: 0.9rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .callout-warning {
+      background: #FFF3E0;
+      border-left-color: var(--warning);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .toc-title {
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--fg-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .toc ol {
+      padding-left: 1.25rem;
+    }
+
+    .toc li {
+      padding: 0.3rem 0;
+      font-size: 0.9rem;
+    }
+
+    .toc a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .toc a:hover { text-decoration: underline; }
+
+    a { color: var(--accent); }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <p class="subtitle">Client Deliverable — O.O.I / General Mamba Author Website</p>
+  <h1>Book Purchase Integration Guide</h1>
+  <p class="meta">
+    Prepared December 2026 &bull; Covers all viable approaches for selling ebooks and print books through the author website &bull; Amazon KDP + alternatives
+  </p>
+
+  <div class="toc">
+    <p class="toc-title">Contents</p>
+    <ol>
+      <li><a href="#overview">Overview &amp; Recommendation</a></li>
+      <li><a href="#approach-1">Approach 1: Link to Amazon (Recommended)</a></li>
+      <li><a href="#approach-2">Approach 2: Amazon Product Advertising API</a></li>
+      <li><a href="#approach-3">Approach 3: Direct Ebook Sales (Gumroad / Payhip)</a></li>
+      <li><a href="#approach-4">Approach 4: Hybrid — Amazon Print + Direct Ebooks</a></li>
+      <li><a href="#comparison">Side-by-Side Comparison</a></li>
+      <li><a href="#client-requirements">What the Client Needs to Provide</a></li>
+      <li><a href="#implementation">Implementation Checklist</a></li>
+      <li><a href="#url-format">Amazon URL Format Reference</a></li>
+    </ol>
+  </div>
+
+  <!-- OVERVIEW -->
+  <h2 id="overview">Overview &amp; Recommendation</h2>
+  <p>
+    Amazon Kindle Direct Publishing (KDP) is a <strong>publishing platform</strong>, not a storefront API. It's where the author uploads manuscripts, sets pricing, and publishes to Amazon's marketplace. There is no KDP widget, embed, or checkout that can be placed on a third-party website.
+  </p>
+  <p>
+    However, there are several approaches to connect the author website to book purchasing — from a simple link (zero complexity) to a full hybrid storefront. Each is detailed below with trade-offs.
+  </p>
+
+  <div class="callout">
+    <strong>Our Recommendation: Approach 1 — Link to Amazon</strong>
+    For General Mamba's website, the simplest and most effective approach is to link directly to the Amazon product pages. The website serves as the marketing and discovery layer; Amazon handles all checkout, payment, and fulfillment. This is what the vast majority of professional author websites do.
+  </div>
+
+  <!-- APPROACH 1 -->
+  <h2 id="approach-1">Approach 1: Link to Amazon</h2>
+  <span class="badge badge-recommended">Recommended</span>
+
+  <p>
+    Each book on the website gets two buttons — one for the Kindle edition, one for the paperback/hardcover. Each button links directly to the respective Amazon product page. The reader clicks, lands on Amazon, and buys the book through Amazon's native checkout.
+  </p>
+
+  <div class="card">
+    <div class="card-header">How It Works</div>
+    <p style="font-size: 0.9rem; color: var(--fg-muted);">
+      Author publishes books on KDP → gets Amazon product URLs → URLs go into the website's HTML → visitors click "Buy" and land on Amazon → Amazon handles everything (payment, delivery, fulfillment).
+    </p>
+    <div class="pros-cons">
+      <div class="pros">
+        <p style="font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--success);">Advantages</p>
+        <ul>
+          <li>Zero backend / hosting complexity</li>
+          <li>No payment processing needed</li>
+          <li>Amazon handles all fulfillment</li>
+          <li>Readers trust Amazon checkout</li>
+          <li>Works immediately — no API keys</li>
+          <li>No maintenance burden</li>
+          <li>Optional affiliate income (4–7%)</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <p style="font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--danger);">Limitations</p>
+        <ul>
+          <li>Reader leaves the site to purchase</li>
+          <li>No on-site checkout experience</li>
+          <li>Price shown on site can go stale</li>
+          <li>Can't collect buyer email/data</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>What the Client Needs</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div><div><strong>Amazon KDP account</strong> — Free. The author likely already has one if they've published on Amazon. If not, sign up at <code>kdp.amazon.com</code>.</div></li>
+    <li><div class="check-box"></div><div><strong>Published books on Amazon</strong> — Each book must be live on Amazon (Kindle edition and/or paperback). KDP publishes within 24–72 hours of approval.</div></li>
+    <li><div class="check-box"></div><div><strong>Amazon product URLs (ASINs)</strong> — Each book has a unique ASIN (Amazon Standard Identification Number). The URL format is <code>amazon.com/dp/ASIN</code>. Each format (Kindle, paperback, hardcover) has its own ASIN.</div></li>
+    <li><div class="check-box"></div><div><strong>Amazon Associates account (optional)</strong> — Free sign-up at <code>affiliate-program.amazon.com</code>. Earns 4–7% commission on purchases through affiliate links. Requires at least 3 qualifying sales in first 180 days to stay active.</div></li>
+  </ul>
+
+  <!-- APPROACH 2 -->
+  <h2 id="approach-2">Approach 2: Amazon Product Advertising API</h2>
+  <span class="badge badge-advanced">Advanced</span>
+
+  <p>
+    The Amazon Product Advertising API (PA-API 5.0) lets you dynamically pull book data — cover image, price, rating, availability, description — from Amazon and display it on the website. Checkout still happens on Amazon, but the displayed info stays up-to-date automatically.
+  </p>
+
+  <div class="card">
+    <div class="card-header">How It Works</div>
+    <p style="font-size: 0.9rem; color: var(--fg-muted);">
+      Website backend calls PA-API → Amazon returns current product data (price, cover, rating) → website renders it dynamically → "Buy" button still links to Amazon for checkout.
+    </p>
+    <div class="pros-cons">
+      <div class="pros">
+        <p style="font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--success);">Advantages</p>
+        <ul>
+          <li>Live pricing and availability</li>
+          <li>Dynamic star ratings/reviews</li>
+          <li>Cover images from Amazon CDN</li>
+          <li>Auto-updates if details change</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <p style="font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--danger);">Limitations</p>
+        <ul>
+          <li>Requires a backend / serverless functions</li>
+          <li>API keys cannot be client-side</li>
+          <li>Must earn 3 sales in 180 days first</li>
+          <li>Rate limits and throttling</li>
+          <li>Overkill for small, static catalogs</li>
+          <li>Higher maintenance burden</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-warning">
+    <strong>Not recommended for this project.</strong>
+    General Mamba has 5 books. The catalog changes maybe once a year. A backend that calls Amazon's API to fetch data for 5 books that rarely change is unnecessary engineering. The same information can be hard-coded into the HTML and updated manually in minutes when needed.
+  </div>
+
+  <h3>What the Client Would Need</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div><div><strong>Everything from Approach 1</strong></div></li>
+    <li><div class="check-box"></div><div><strong>Active Amazon Associates account with 3+ sales</strong> — API access is gated behind qualifying sales.</div></li>
+    <li><div class="check-box"></div><div><strong>Backend hosting</strong> — Serverless functions (AWS Lambda, Vercel, Netlify Functions) or a Node.js / Python server to make API calls securely.</div></li>
+    <li><div class="check-box"></div><div><strong>Caching strategy</strong> — PA-API has rate limits. Responses should be cached for 1–24 hours.</div></li>
+  </ul>
+
+  <!-- APPROACH 3 -->
+  <h2 id="approach-3">Approach 3: Direct Ebook Sales</h2>
+  <span class="badge badge-alternative">Alternative</span>
+
+  <p>
+    Sell ebooks (PDF / EPUB) directly from the website using a service like <strong>Gumroad</strong>, <strong>Payhip</strong>, or <strong>Lemon Squeezy</strong>. These platforms handle payment processing, file delivery, and customer management. The author keeps a significantly higher royalty than Amazon's 35–70%.
+  </p>
+
+  <div class="card">
+    <div class="card-header">How It Works</div>
+    <p style="font-size: 0.9rem; color: var(--fg-muted);">
+      Author uploads ebook files to Gumroad/Payhip → embeds a "Buy" widget or overlay on the website → reader pays on-site (or in an overlay) → platform delivers the file and handles payment → author receives funds minus platform fee (typically 5–10%).
+    </p>
+    <div class="pros-cons">
+      <div class="pros">
+        <p style="font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--success);">Advantages</p>
+        <ul>
+          <li>Higher royalty (85–95% vs. 35–70% on KDP)</li>
+          <li>On-site checkout experience</li>
+          <li>Collects buyer email for marketing</li>
+          <li>Full control over pricing and bundles</li>
+          <li>Can sell bundles, signed editions, extras</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <p style="font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--danger);">Limitations</p>
+        <ul>
+          <li>Print books must ship separately (Amazon handles this better)</li>
+          <li>No Kindle integration — ebooks are PDF/EPUB only</li>
+          <li>Buyer doesn't get the book in their Kindle library</li>
+          <li>Lower trust/familiarity than Amazon for some readers</li>
+          <li>Author handles customer support for digital delivery</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>What the Client Would Need</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div><div><strong>Gumroad, Payhip, or Lemon Squeezy account</strong> — Free to create. Fees taken per transaction.</div></li>
+    <li><div class="check-box"></div><div><strong>Ebook files in PDF and/or EPUB format</strong> — The same files used for KDP, minus Amazon's DRM wrapper.</div></li>
+    <li><div class="check-box"></div><div><strong>Pricing strategy</strong> — Decide if direct-sale price matches or undercuts Amazon.</div></li>
+  </ul>
+
+  <!-- APPROACH 4 -->
+  <h2 id="approach-4">Approach 4: Hybrid — Amazon Print + Direct Ebooks</h2>
+  <span class="badge badge-alternative">Alternative</span>
+
+  <p>
+    Combine the best of both: use Amazon links for print books (leveraging KDP Print's fulfillment) and sell ebooks directly on the site through Gumroad/Payhip. This maximizes the author's ebook margins while keeping the simplicity of Amazon for physical copies.
+  </p>
+
+  <div class="card">
+    <div class="card-header">Per-Book Button Layout</div>
+    <p style="font-size: 0.9rem; color: var(--fg-muted);">Each book would show three options:</p>
+    <ul style="font-size: 0.9rem; padding-left: 1.25rem;">
+      <li><strong>"Buy Kindle Edition"</strong> → Links to Amazon Kindle page</li>
+      <li><strong>"Buy Paperback"</strong> → Links to Amazon print page</li>
+      <li><strong>"Buy Ebook (Direct)"</strong> → Opens Gumroad/Payhip overlay on-site</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <!-- COMPARISON -->
+  <h2 id="comparison">Side-by-Side Comparison</h2>
+
+  <div style="overflow-x: auto;">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Factor</th>
+          <th>Approach 1: Link to Amazon</th>
+          <th>Approach 2: PA-API</th>
+          <th>Approach 3: Direct Sales</th>
+          <th>Approach 4: Hybrid</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Complexity</strong></td>
+          <td style="color: var(--success); font-weight: 600;">None</td>
+          <td style="color: var(--danger); font-weight: 600;">High</td>
+          <td style="color: var(--warning); font-weight: 600;">Medium</td>
+          <td style="color: var(--warning); font-weight: 600;">Medium</td>
+        </tr>
+        <tr>
+          <td><strong>Ebook royalty</strong></td>
+          <td>35–70% (Amazon)</td>
+          <td>35–70% (Amazon)</td>
+          <td>85–95%</td>
+          <td>Both options</td>
+        </tr>
+        <tr>
+          <td><strong>Print fulfillment</strong></td>
+          <td style="color: var(--success);">Amazon handles</td>
+          <td style="color: var(--success);">Amazon handles</td>
+          <td style="color: var(--danger);">Not included</td>
+          <td style="color: var(--success);">Amazon handles</td>
+        </tr>
+        <tr>
+          <td><strong>On-site checkout</strong></td>
+          <td>No</td>
+          <td>No</td>
+          <td style="color: var(--success);">Yes (ebooks)</td>
+          <td>Partial (ebooks only)</td>
+        </tr>
+        <tr>
+          <td><strong>Backend needed</strong></td>
+          <td style="color: var(--success);">No</td>
+          <td style="color: var(--danger);">Yes</td>
+          <td style="color: var(--success);">No</td>
+          <td style="color: var(--success);">No</td>
+        </tr>
+        <tr>
+          <td><strong>Maintenance</strong></td>
+          <td style="color: var(--success);">Update links when new book publishes</td>
+          <td>Monitor API access, caching</td>
+          <td>Manage digital storefront</td>
+          <td>Both link updates + storefront</td>
+        </tr>
+        <tr>
+          <td><strong>Time to implement</strong></td>
+          <td style="color: var(--success);">Hours</td>
+          <td>Days–weeks</td>
+          <td>1–2 days</td>
+          <td>1–2 days</td>
+        </tr>
+        <tr>
+          <td><strong>Client accounts needed</strong></td>
+          <td>KDP + Associates (optional)</td>
+          <td>KDP + Associates (required)</td>
+          <td>Gumroad/Payhip</td>
+          <td>KDP + Associates + Gumroad</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- WHAT CLIENT NEEDS -->
+  <h2 id="client-requirements">What the Client Needs to Provide</h2>
+
+  <h3>For All Approaches</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div><div><strong>An Amazon KDP account</strong> — Sign up free at <code>kdp.amazon.com</code>. This is where books are published to Amazon.</div></li>
+    <li><div class="check-box"></div><div><strong>Books published on Amazon</strong> — Both Kindle and paperback editions live on Amazon's store.</div></li>
+    <li><div class="check-box"></div><div><strong>Amazon product URLs for each book &amp; format</strong> — Go to each book's Amazon page, copy the URL. The key part is the ASIN (a 10-character code like <code>B0XXXXXXXX</code> for Kindle or a 10-digit ISBN for print).</div></li>
+  </ul>
+
+  <h3>For Affiliate Income (Optional, Recommended)</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div><div><strong>Amazon Associates account</strong> — Sign up at <code>affiliate-program.amazon.com</code>. After approval, you get a tracking tag (e.g., <code>generalmamba-20</code>) that earns 4–7% commission on referred purchases.</div></li>
+  </ul>
+
+  <div class="callout">
+    <strong>Important: Amazon Associates requires 3 qualifying sales within 180 days</strong> of sign-up, or the account is closed. If the website is live and driving traffic, this is easily achievable. If the author already has readers, sign up when the site launches.
+  </div>
+
+  <h3>For Direct Ebook Sales (Approaches 3 &amp; 4 Only)</h3>
+  <ul class="checklist">
+    <li><div class="check-box"></div><div><strong>Gumroad or Payhip account</strong> — Free to create. Gumroad takes 10% per sale; Payhip takes 5% on its free tier.</div></li>
+    <li><div class="check-box"></div><div><strong>DRM-free ebook files</strong> — PDF and/or EPUB versions of each book. The KDP manuscript files can usually be exported to these formats.</div></li>
+  </ul>
+
+  <!-- IMPLEMENTATION -->
+  <h2 id="implementation">Implementation Checklist (Approach 1)</h2>
+  <p>Step-by-step guide for the recommended Link to Amazon approach:</p>
+
+  <ol class="steps">
+    <li>
+      <span class="step-number">1</span>
+      <div>
+        <strong>Client publishes all books on KDP</strong><br>
+        <span style="color: var(--fg-muted); font-size: 0.9rem;">Both Kindle and paperback editions. If already published, skip this step. KDP review takes 24–72 hours for new titles.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-number">2</span>
+      <div>
+        <strong>Collect Amazon product URLs</strong><br>
+        <span style="color: var(--fg-muted); font-size: 0.9rem;">For each book, get the URLs for every available format. The clean format is <code>https://www.amazon.com/dp/ASIN</code>.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-number">3</span>
+      <div>
+        <strong>Client signs up for Amazon Associates (optional)</strong><br>
+        <span style="color: var(--fg-muted); font-size: 0.9rem;">Get the affiliate tracking tag. All Amazon links on the site will include <code>?tag=YOURTAG-20</code> to earn commissions.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-number">4</span>
+      <div>
+        <strong>Update the website's book catalog data</strong><br>
+        <span style="color: var(--fg-muted); font-size: 0.9rem;">In the HTML, update the <code>catalog</code> JavaScript object with real Amazon URLs for each book's Kindle and print editions.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-number">5</span>
+      <div>
+        <strong>Update the book order modal</strong><br>
+        <span style="color: var(--fg-muted); font-size: 0.9rem;">Replace the current generic "Select a Bookseller" modal with Amazon-specific "Buy Kindle Edition" and "Buy Paperback" buttons that link to the real product pages.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-number">6</span>
+      <div>
+        <strong>Test all links</strong><br>
+        <span style="color: var(--fg-muted); font-size: 0.9rem;">Verify each button opens the correct Amazon product page, with the affiliate tag present in the URL if using Associates.</span>
+      </div>
+    </li>
+    <li>
+      <span class="step-number">7</span>
+      <div>
+        <strong>Update when new books publish</strong><br>
+        <span style="color: var(--fg-muted); font-size: 0.9rem;">When a new book launches on KDP, add its Amazon URLs to the site. This is the only ongoing maintenance.</span>
+      </div>
+    </li>
+  </ol>
+
+  <!-- URL FORMAT -->
+  <h2 id="url-format">Amazon URL Format Reference</h2>
+
+  <h3>Basic Product Link</h3>
+  <pre><code>https://www.amazon.com/dp/B0XXXXXXXX</code></pre>
+  <p style="font-size: 0.9rem; color: var(--fg-muted);">
+    Replace <code>B0XXXXXXXX</code> with the book's ASIN (found on the Amazon product page under "Product Details").
+  </p>
+
+  <h3>With Affiliate Tag</h3>
+  <pre><code>https://www.amazon.com/dp/B0XXXXXXXX?tag=generalmamba-20</code></pre>
+  <p style="font-size: 0.9rem; color: var(--fg-muted);">
+    Replace <code>generalmamba-20</code> with the actual Associates tracking tag.
+  </p>
+
+  <h3>Finding the ASIN</h3>
+  <p style="font-size: 0.9rem;">
+    On any Amazon book page, scroll to "Product Details" or "Product Information." The ASIN is listed there. For print books, the ASIN is the 10-digit ISBN. For Kindle editions, it starts with <code>B0</code>.
+  </p>
+
+  <hr class="divider">
+
+  <div style="text-align: center; padding: 2rem 0; color: var(--fg-muted); font-size: 0.8rem;">
+    <p>Prepared by O.O.I for General Mamba Author Website &bull; December 2026</p>
+    <p>Branch: <code>feature/amazon-link-integration</code></p>
+  </div>
+
+</body>
+</html>
